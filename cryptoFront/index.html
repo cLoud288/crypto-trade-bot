@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CryptoBot</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="balance-header">
+            <div class="total-balance">
+                <div class="balance-title">USDT баланс</div>
+                <div class="balance-amount">$0.00</div>
+            </div>
+<!--           
+             <button class="settings-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+--->
+
+        </div>
+
+        <div class="balance-section">
+            <div class="action-buttons">
+                <button class="action-btn" onclick="window.location.href='select-deposit-currency.html'">
+                    <div class="action-icon">↑</div>
+                    <span>Пополнить</span>
+                </button>
+                <button class="action-btn" onclick="window.location.href='withdraw.html'">
+                    <div class="action-icon">↓</div>
+                    <span>Вывести</span>
+                </button>
+                <button class="action-btn" onclick="window.location.href='exchange.html'">
+                    <div class="action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 3l4 4-4 4"/>
+                            <path d="M20 7H4"/>
+                            <path d="M8 21l-4-4 4-4"/>
+                            <path d="M4 17h16"/>
+                        </svg>
+                    </div>
+                    <span>Обменять</span>
+                </button>
+            </div>
+        </div>
+
+        <section class="content-section">
+            <div class="section-title">Профиль</div>
+            
+            <div class="profile-info">
+                <div class="account-id">-</div>
+                <div class="account-label">Telegram ID</div>
+                
+                <div class="stats" id='orderStatElement'>
+                    <span>0</span> / <span class="positive">0</span> / <span class="negative">0</span>
+                </div>
+                <div class="stats-label">Статистика</div>
+
+                <div class="volume">0.00 RUB</div>
+                <div class="volume-label">Объем торгов</div>
+            </div>
+        </section>
+
+        <section class="content-section currency-accounts">
+            <div class="section-title">Валютные счета</div>
+            
+            <div class="currency-list">
+                <div class="currency-item" data-currency="RUB" style="cursor: pointer;">
+                    <div class="currency-icon">
+                        <img src="images/ruble-rub-logo.png" alt="RUB">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-name">Российский рубль</div>
+                        <div class="currency-code">RUB • 0.00$</div>
+                    </div>
+                    <div class="currency-balance">0.00₽</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-header">
+                <div class="section-title">Криптовалюты</div>
+            </div>
+            
+            <div class="crypto-list" id="dynamicCryptoList">
+                <!-- Здесь будут динамически добавляться криптовалюты -->
+            </div>
+            
+            <a href="crypto-settings.html" class="settings-link crypto-settings-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                    <circle cx="16" cy="6" r="2"></circle>
+                    <circle cx="8" cy="12" r="2"></circle>
+                    <circle cx="12" cy="18" r="2"></circle>
+                </svg>
+                Настроить
+            </a>
+        </section>
+
+        <div class="bottom-menu">
+            <a href="index.html" class="menu-item active">
+                <div class="menu-icon assets-icon"></div>
+                <div class="menu-text">Активы</div>
+            </a>
+            <a href="trading.html" class="menu-item">
+                <div class="menu-icon trading-icon"></div>
+                <div class="menu-text">Торговля</div>
+            </a>
+            <a href="profile.html" class="menu-item">
+                <div class="menu-icon profile-icon"></div>
+                <div class="menu-text">Профиль</div>
+            </a>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Роли и доступы | Админ-панель</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <span>Админ-панель</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-item">
+                    <span>Статистика</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span>Пользователи</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span>Активные ордера</span>
+                </a>
+                <a href="finance.html" class="nav-item">
+                    <span>Финансы</span>
+                </a>
+                <a href="promo.html" class="nav-item">
+                    <span>Промокоды</span>
+                </a>
+                <a href="wheel.html" class="nav-item">
+                    <span>Колесо фортуны</span>
+                </a>
+                <a href="roles.html" class="nav-item active">
+                    <span>Роли и доступы</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="page-header">
+                <button class="action-btn" onclick="showCreateRoleModal()">
+                    <i class="icon-plus"></i>
+                    <span>Новая роль</span>
+                </button>
+            </div>
+
+            <!-- Управление ролями -->
+            <div class="roles-management">
+                <!-- Таблица ролей -->
+                <div class="table-wrapper">
+                    <table class="roles-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Описание</th>
+                                <th>Разрешения</th>
+                                <th>Пользователей</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rolesTable">
+                            <!-- Данные будут добавлены через JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Модальное окно создания роли -->
+            <div class="modal" id="createRoleModal">
+                <div class="modal-content">
+                    <h3>Создать роль</h3>
+                    <form id="createRoleForm" class="modal-form">
+                        <div class="form-group">
+                            <label for="roleName">Название роли</label>
+                            <input type="text" id="roleName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="roleDescription">Описание</label>
+                            <textarea id="roleDescription" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Разрешения</label>
+                            <div class="permissions-list">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="permissions" value="users_view">
+                                    <span>Просмотр пользователей</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="permissions" value="users_edit">
+                                    <span>Редактирование пользователей</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="permissions" value="orders_view">
+                                    <span>Просмотр ордеров</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="permissions" value="orders_edit">
+                                    <span>Управление ордерами</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="permissions" value="finance_view">
+                                    <span>Просмотр финансов</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="permissions" value="finance_edit">
+                                    <span>Управление финансами</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="permissions" value="promo_manage">
+                                    <span>Управление промокодами</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="permissions" value="wheel_manage">
+                                    <span>Управление колесом фортуны</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="cancel-btn" onclick="closeModal('createRoleModal')">Отмена</button>
+                            <button type="submit" class="submit-btn">Создать</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="api.js"></script>
+    <script src="roles.js"></script>
+</body>
+</html>

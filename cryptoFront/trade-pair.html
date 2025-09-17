@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trade Pair</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <button class="back-btn" onclick="history.back()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <div class="pair-info">
+                    <div class="pair-icon">
+                        <img id="coinIcon" alt="">
+                    </div>
+                    <div class="pair-details">
+                        <div class="pair-title">
+                            <span id="coinSymbol"></span>
+                            <span id="coinName" class="coin-name"></span>
+                        </div>
+                        <div class="pair-price">
+                            <span id="currentPrice"></span>
+                            <span id="priceChange"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div id="chart"></div>
+        </div>
+
+        <div class="controls-section">
+            <div class="timeframe-buttons">
+                <button class="tf-button active" data-tf="1m">
+                    <span>1M</span>
+                    <div class="button-highlight"></div>
+                </button>
+                <button class="tf-button" data-tf="3m">
+                    <span>3M</span>
+                    <div class="button-highlight"></div>
+                </button>
+                <button class="tf-button" data-tf="5m">
+                    <span>5M</span>
+                    <div class="button-highlight"></div>
+                </button>
+                <button class="tf-button" data-tf="15m">
+                    <span>15M</span>
+                    <div class="button-highlight"></div>
+                </button>
+                <button class="tf-button" data-tf="30m">
+                    <span>30M</span>
+                    <div class="button-highlight"></div>
+                </button>
+                <button class="tf-button" data-tf="1h">
+                    <span>1H</span>
+                    <div class="button-highlight"></div>
+                </button>
+                <button class="tf-button" data-tf="4h">
+                    <span>4H</span>
+                    <div class="button-highlight"></div>
+                </button>
+                <button class="tf-button" data-tf="1d">
+                    <span>1D</span>
+                    <div class="button-highlight"></div>
+                </button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="buy-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Вверх</span>
+                </button>
+                <button class="sell-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Вниз</span>
+                </button>
+            </div>
+
+            <div class="active-trades">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h3>Активные сделки</h3>
+                        <button class="refresh-btn" title="Обновить список">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="trades-filter">
+                        <button class="filter-btn active" data-status="opened">Открытые</button>
+                        <button class="filter-btn" data-status="closed">Закрытые</button>
+                        <button class="filter-btn" data-status="all">Все</button>
+                    </div>
+                </div>
+                <div class="trades-list-container">
+                    <div class="active-trades-list">
+                        <!-- Сделки будут добавлены через JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Подключаем библиотеку для графиков -->
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script type="module" src="trade-pair.js"></script>
+</body>
+</html>

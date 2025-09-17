@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обмен валют</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <button class="back-button" onclick="window.history.back()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 12H5" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 19L5 12L12 5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+            <h1 class="page-title">Обмен валют</h1>
+        </header>
+
+        <div class="exchange-container">
+            <!-- From Currency Section -->
+            <div class="exchange-section">
+                <div class="section-title">Отдаете</div>
+                <div class="amount-input-container">
+                    <input type="text" id="fromAmount" class="amount-input" placeholder="0.00" inputmode="decimal">
+                    <button class="currency-selector" id="fromCurrencyBtn">
+                        <img src="images/ruble-rub-logo.png" alt="RUB" id="fromCurrencyIcon">
+                        <span id="fromCurrencyCode">RUB</span>
+                        <svg class="chevron-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="available-balance">
+                    Доступно: <span id="fromAvailableBalance">0.00</span>
+                </div>
+            </div>
+
+            <!-- Swap Button -->
+            <button class="swap-button" id="swapButton">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 13L3 17L7 21M17 11L21 7L17 3" stroke="currentColor" stroke-width="2"/>
+                    <path d="M21 7H3M3 17H21" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+
+            <!-- To Currency Section -->
+            <div class="exchange-section">
+                <div class="section-title">Получаете</div>
+                <div class="amount-input-container">
+                    <input type="text" id="toAmount" class="amount-input" placeholder="0.00" readonly>
+                    <button class="currency-selector" id="toCurrencyBtn">
+                        <img src="images/tether-usdt-logo.png" alt="USDT" id="toCurrencyIcon">
+                        <span id="toCurrencyCode">USDT</span>
+                        <svg class="chevron-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="exchange-rate" id="exchangeRate">
+                    1 RUB = 0.00 USDT
+                </div>
+            </div>
+        </div>
+
+        <!-- Currency Selection Modal -->
+        <div id="currencyModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Выберите валюту</h2>
+                    <button class="close-button">&times;</button>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="currencySearch" placeholder="Поиск валюты" class="search-input">
+                </div>
+                <div class="currency-list" id="currencyList">
+                    <!-- Currencies will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <button class="bottom-button" id="exchangeButton" disabled>Обменять</button>
+    </div>
+    <script src="exchange.js" type="module"></script>
+</body>
+</html>

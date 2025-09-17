@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реквизиты | Админ-панель</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        /* Дополнительные стили для страницы реквизитов */
+        .admin-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            font-weight: 500;
+        }
+        
+        .add-card-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--admin-primary);
+            color: var(--admin-text);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .add-card-btn:hover {
+            background: var(--admin-secondary);
+        }
+        
+        .add-icon {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .currency-group {
+            background: var(--admin-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .currency-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .currency-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .currency-badge {
+            background: var(--admin-bg);
+            color: var(--admin-text);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        
+        .card-item {
+            background: var(--admin-bg);
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.2s;
+        }
+        
+        .card-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .card-type-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--admin-primary);
+            color: var(--admin-text);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .card-details {
+            flex: 1;
+        }
+        
+        .card-number {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            word-break: break-all;
+        }
+        
+        .card-interval {
+            font-size: 12px;
+            color: var(--admin-text-secondary);
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn {
+            background: var(--admin-secondary);
+            color: var(--admin-text);
+        }
+        
+        .delete-btn {
+            background: var(--admin-danger);
+            color: var(--admin-text);
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .empty-state {
+            background: var(--admin-card);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .empty-state-text {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .empty-state-subtext {
+            color: var(--admin-text-secondary);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .form-group.half {
+            flex: 1;
+        }
+        
+        .form-hint {
+            font-size: 12px;
+            color: var(--admin-text-secondary);
+            margin-bottom: 16px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .cancel-btn {
+            background: var(--admin-bg);
+            color: var(--admin-text);
+            border: 1px solid var(--admin-border);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            background: var(--admin-primary);
+            color: var(--admin-text);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .generate-btn {
+            background: var(--admin-secondary);
+            color: var(--admin-text);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        /* Добавляем стиль для отображения ФИО получателя */
+        .card-recipient {
+            font-size: 12px;
+            color: var(--admin-text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .status-btn {
+            background: var(--admin-secondary);
+            color: var(--admin-text);
+        }
+
+        .status-btn.active {
+            background: var(--admin-success);
+        }
+
+        .status-btn.inactive {
+            background: var(--admin-danger);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <span>Админ-панель</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-item">
+                    <span>Статистика</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span>Пользователи</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span>Активные ордера</span>
+                </a>
+                <a href="finance.html" class="nav-item">
+                    <span>Финансы</span>
+                </a>
+                <a href="payments.html" class="nav-item">
+                    <span>Платежки</span>
+                </a>
+                <a href="promo.html" class="nav-item">
+                    <span>Промокоды</span>
+                </a>
+                <a href="requisites.html" class="nav-item active">
+                    <span>Рекизиты</span>
+                </a>
+                <a href="access.html" class="nav-item">
+                    <span>Управление доступом</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="page-header">
+                <h1 class="page-title">Управление реквизитами</h1>
+                <button class="add-card-btn" id="addCardBtn">
+                    <span class="add-icon">+</span>
+                    <span>Добавить реквизиты</span>
+                </button>
+            </div>
+
+            <div class="cards-container" id="cardsContainer">
+                <!-- Карты будут добавлены через JavaScript -->
+                <div class="empty-state">
+                    <div class="empty-state-icon">💳</div>
+                    <div class="empty-state-text">Загрузка реквизитов...</div>
+                    <div class="empty-state-subtext">Пожалуйста, подождите</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для добавления карты -->
+        <div class="modal" id="addCardModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Добавить реквизиты</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <form id="addCardForm">
+                    <div class="form-group">
+                        <label for="currency">Валюта</label>
+                        <select id="currency" name="currency" required>
+                            <option value="RUB">RUB - Российский рубль</option>
+                            <option value="BTC">BTC - Bitcoin</option>
+                            <option value="ETH">ETH - Ethereum</option>
+                            <option value="USDT">USDT - Tether</option>
+                            <option value="USDC">USDC - USD Coin</option>
+                            <option value="BNB">BNB - BNB</option>
+                            <option value="SOL">SOL - Solana</option>
+                            <option value="TON">TON - Toncoin</option>
+                            <option value="DOGE">DOGE - Dogecoin</option>
+                            <option value="ADA">ADA - Cardano</option>
+                            <option value="TRX">TRX - Tron</option>
+                            <option value="DOT">DOT - Polkadot</option>
+                            <option value="LINK">LINK - Chainlink</option>
+                            <option value="LTC">LTC - Litecoin</option>
+                            <option value="UNI">UNI - Uniswap</option>
+                            <option value="ETC">ETC - Ethereum Classic</option>
+                            <option value="APT">APT - Aptos</option>
+                            <option value="FIL">FIL - Filecoin</option>
+                            <option value="ATOM">ATOM - Cosmos</option>
+                            <option value="SUI">SUI - Sui</option>
+                            <option value="OP">OP - Optimism</option>
+                            <option value="GRT">GRT - The Graph</option>
+                            <option value="AAVE">AAVE - Aave</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardNumber" id="cardNumberLabel">Номер карты</label>
+                        <input type="text" id="cardNumber" name="cardNumber" placeholder="0000 0000 0000 0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipientName">ФИО получателя</label>
+                        <input type="text" id="recipientName" name="recipientName" placeholder="Иванов Иван Иванович">
+                    </div>
+                    <div class="form-group" id="sbpGroup" style="display: none;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="isSbp" name="isSbp">
+                            <span>СБП</span>
+                        </label>
+                    </div>
+                    <div class="form-group" id="bankGroup" style="display: none;">
+                        <label for="bankName">Название банка</label>
+                        <input type="text" id="bankName" name="bankName" placeholder="Сбербанк">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="intervalStart">Минимальная сумма</label>
+                            <input type="number" id="intervalStart" name="intervalStart" placeholder="1000">
+                        </div>
+                        <div class="form-group half">
+                            <label for="intervalEnd">Максимальная сумма</label>
+                            <input type="number" id="intervalEnd" name="intervalEnd" placeholder="10000">
+                        </div>
+                    </div>
+                    <div class="form-hint">
+                        Укажите диапазон сумм для операций с этими реквизитами. Оставьте пустым, если ограничений нет.
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeModal('addCardModal')">Отмена</button>
+                        <button type="submit" class="submit-btn">Добавить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Модальное окно подтверждения удаления -->
+        <div class="modal" id="confirmDeleteModal">
+            <div class="modal-content" style="max-width: 400px;">
+                <div class="modal-header">
+                    <h2>Подтверждение удаления</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <p style="margin-bottom: 20px;">Вы уверены, что хотите удалить эти реквизиты? Это действие нельзя отменить.</p>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" id="cancelDeleteBtn">Отмена</button>
+                    <button type="button" class="delete-btn" id="confirmDeleteBtn" data-id="">Удалить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="api.js"></script>
+    <script src="config.js"></script>
+    <script src="requisites.js"></script>
+</body>
+</html> 

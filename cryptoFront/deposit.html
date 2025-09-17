@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пополнение баланса</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <button class="back-btn" onclick="window.history.back()">
+                <img src="assets/icons/arrow-left.svg" alt="Назад">
+            </button>
+            <h1 class="page-title">Как вы хотите пополнить баланс?</h1>
+        </header>
+
+        <div class="deposit-methods" id='deposit-methods-list'>
+        </div> <!-- filled by js according to currency-->
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Telegram WebApp
+        window.Telegram.WebApp.ready();
+        console.log('Telegram WebApp initialized');
+    </script>
+    
+    <script type="module" src="services/api.js"></script>
+    <script type="module" src="js/deposit.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const currency = urlParams.get('currency') || 'USDT'; // По умолчанию USDT
+
+            // Установите валюту в интерфейсе
+            document.querySelector('.currency-label').textContent = currency;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.env
+**/__pycache__/
+*.pyc
+venv/
+config.py
+.vscode/
+*.log
+*.zip
+templates/
+alembic/versions/*.pyc

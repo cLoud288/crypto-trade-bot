@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователи | Админ-панель</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <span>Админ-панель</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-item">
+                    <span>Статистика</span>
+                </a>
+                <a href="users.html" class="nav-item active">
+                    <span>Пользователи</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span>Активные ордера</span>
+                </a>
+                <a href="finance.html" class="nav-item">
+                    <span>Финансы</span>
+                </a>
+                <a href="payments.html" class="nav-item">
+                    <span>Платежки</span>
+                </a>
+                <a href="promo.html" class="nav-item">
+                    <span>Промокоды</span>
+                </a>
+                <a href="requisites.html" class="nav-item">
+                    <span>Рекизиты</span>
+                </a>
+                <a href="access.html" class="nav-item">
+                    <span>Управление доступом</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <div class="search-box">
+                    <input type="text" id="userSearch" placeholder="Поиск по ID, имени или никнейму">
+                </div>
+            </div>
+
+            <!-- Таблица пользователей -->
+            <div class="users-stats">
+                <div class="stats-header">
+                    <h2>Список пользователей</h2>
+                    <button class="refresh-btn" id="refreshStats">Обновить статистику</button>
+                    <span class="last-updated" id="lastUpdated">Последнее обновление: только что</span>
+                </div>
+                <div class="users-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>TG ID</th>
+                                <th>Никнейм</th>
+                                <th>Имя</th>
+                                <th>Регистрация</th>
+                                <th>Активность</th>
+                                <th>Баланс в рублях</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные будут добавлены динамически -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <div class="pagination-container">
+                        <button class="pagination-btn" id="prevPage" data-action="prev">Назад</button>
+                        <div class="pagination-info">
+                            <span id="paginationInfo">Страница 1 из 5</span>
+                        </div>
+                        <button class="pagination-btn" id="nextPage" data-action="next">Вперед</button>
+                        <div class="total-count" id="totalCount">Всего: 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Добавляем модальное окно для изменения баланса -->
+            <div class="modal" id="balanceModal">
+                <div class="modal-content">
+                    <h3>Изменить баланс</h3>
+                    <div class="modal-form" id="balanceForm">
+                        <div class="form-group">
+                            <label>ID пользователя</label>
+                            <input type="text" id="balanceUserId" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Операция</label>
+                            <select id="balanceOperation">
+                                <option value="add">Добавить</option>
+                                <option value="subtract">Вычесть</option>
+                                <option value="set">Установить</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Тип операции</label>
+                            <select id="balanceType">
+                                <option value="regular">Обычная операция</option>
+                                <option value="bonus">Бонус</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Сумма</label>
+                            <input type="number" id="balanceAmount">
+                        </div>
+                        <div class="form-group">
+                            <label>Комментарий</label>
+                            <textarea id="balanceComment"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="action-btn cancel">Отмена</button>
+                        <button class="action-btn confirm">Подтвердить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="users.js"></script>
+</body>
+</html>

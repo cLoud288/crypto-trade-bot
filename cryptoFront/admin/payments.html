@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платежки - Админ-панель</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <span>Админ-панель</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-item">
+                    <span>Статистика</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span>Пользователи</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span>Активные ордера</span>
+                </a>
+                <a href="finance.html" class="nav-item">
+                    <span>Финансы</span>
+                </a>
+                <a href="payments.html" class="nav-item active">
+                    <span>Платежки</span>
+                </a>
+                <a href="promo.html" class="nav-item">
+                    <span>Промокоды</span>
+                </a>
+                <a href="requisites.html" class="nav-item">
+                    <span>Рекизиты</span>
+                </a>
+                <a href="access.html" class="nav-item">
+                    <span>Управление доступом</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <button id="jwtDebugBtn" class="jwt-debug-btn">
+                    <i class="icon-debug"></i>
+                    <span>Отладка JWT</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1>Платежки</h1>
+            </div>
+
+            <!-- Содержимое депозитов -->
+            <div id="deposits" class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Пользователь</th>
+                            <th>Дата</th>
+                            <th>Дата зачисления</th>
+                            <th>Сумма</th>
+                            <th>Реквизиты</th>
+                            <th>Метод</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Данные будут добавлены динамически -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-container" data-type="deposits">
+                <button class="pagination-btn" data-action="prev">Назад</button>
+                <div class="pagination-info">
+                    <span>1 из 1</span>
+                </div>
+                <button class="pagination-btn" data-action="next">Вперед</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления депозита -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Добавить депозит</h2>
+                <span class="close" onclick="closeModal('depositModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="depositForm">
+                    <div class="form-group">
+                        <label for="depositUserId">ID пользователя:</label>
+                        <input type="number" id="depositUserId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="depositAmount">Сумма:</label>
+                        <input type="number" id="depositAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="depositMethod">Метод:</label>
+                        <select id="depositMethod" required>
+                            <option value="card">Карта</option>
+                            <option value="crypto">Криптовалюта</option>
+                            <option value="bank">Банковский перевод</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="depositComment">Комментарий:</label>
+                        <textarea id="depositComment"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Добавить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="finance.js"></script>
+    <script>
+        // Инициализация страницы
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('DOMContentLoaded запущен');
+            // Проверяем доступ
+            const hasAccess = await checkAdminAccess();
+            console.log('Проверка доступа:', hasAccess);
+            if (!hasAccess) {
+                showStatus('Ошибка: Нет доступа к админ-панели', true);
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            statusFilter = 'opened';
+            // Загружаем депозиты с учетом фильтра
+            console.log('Начинаем загрузку депозитов...');
+            try {
+                await loadDeposits(0, 10, '', statusFilter);
+                console.log('Депозиты успешно загружены');
+            } catch (error) {
+                console.error('Ошибка при загрузке депозитов:', error);
+            }
+            
+            
+            // Обработчики пагинации
+            document.querySelectorAll('.pagination-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const action = btn.dataset.action;
+                    const type = btn.closest('.pagination-container').dataset.type;
+                    console.log('Нажата кнопка пагинации:', action, 'для типа:', type);
+                    navigatePage(type, action);
+                });
+            });
+
+            // Обработчик изменения фильтра
+
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <span>Админ-панель</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-item active">
+                    <span>Статистика</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span>Пользователи</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span>Активные ордера</span>
+                </a>
+                <a href="finance.html" class="nav-item">
+                    <span>Финансы</span>
+                </a>
+                <a href="payments.html" class="nav-item">
+                    <span>Платежки</span>
+                </a>
+                <a href="promo.html" class="nav-item">
+                    <span>Промокоды</span>
+                </a>
+                <a href="requisites.html" class="nav-item">
+                    <span>Рекизиты</span>
+                </a>
+                <a href="access.html" class="nav-item">
+                    <span>Управление доступом</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <button id="jwtDebugBtn" class="jwt-debug-btn">
+                    <i class="icon-debug"></i>
+                    <span>Отладка JWT</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <div class="date-range">
+                    <input type="date" id="startDate" class="date-input">
+                    <span>—</span>
+                    <input type="date" id="endDate" class="date-input">
+                    <button class="apply-range">Применить</button>
+                </div>
+            </div>
+
+            <!-- Карточки статистики -->
+            <div class="stats-cards">
+                <div class="stats-card">
+                    <div class="stats-card-header">Депозиты</div>
+                    <div class="stats-card-value" id="totalDeposits">$ 0</div>
+                    <div class="stats-card-subtitle">Количество: <span id="depositsCount">0</span></div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-card-header">Выводы</div>
+                    <div class="stats-card-value" id="totalWithdrawals">$ 0</div>
+                    <div class="stats-card-subtitle">Количество: <span id="withdrawalsCount">0</span></div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-card-header">Новые пользователи</div>
+                    <div class="stats-card-value" id="newUsers">0</div>
+                    <div class="stats-card-subtitle">Активных: <span id="activeUsers">0</span></div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-card-header">Открытые ордера</div>
+                    <div class="stats-card-value" id="ordersCount">0</div>
+                    <div class="stats-card-subtitle">В работе: <span id="activeOrdersCount">0</span></div>
+                </div>
+            </div>
+
+            <!-- Заменяем существующие блоки дохода на более красивые -->
+            <div class="income-cards">
+                <div class="income-card gross">
+                    <div class="income-card-header">
+                        <div class="income-card-title">Грязный доход</div>
+                        <div class="income-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="income-card-value" id="grossIncome">0</div>
+                    <div class="income-card-subtitle">Депозиты - Выводы</div>
+                </div>
+                <div class="income-card net">
+                    <div class="income-card-header">
+                        <div class="income-card-title">Чистый доход</div>
+                        <div class="income-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="income-card-value" id="netIncome">0</div>
+                    <div class="income-card-subtitle">После вычета комиссий</div>
+                </div>
+            </div>
+
+            <!-- Кнопка обновления статистики -->
+            <div class="refresh-container">
+                <button id="refreshStats" class="refresh-btn">Обновить статистику</button>
+                <span id="lastUpdated" class="last-updated">Последнее обновление: никогда</span>
+            </div>
+
+            <!-- Статистика по платежным системам -->
+            <div class="stats-section">
+                <h2>Статистика по платежным системам</h2>
+                <div id="paymentSystemsStats">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Платежная система</th>
+                                <th>Количество</th>
+                                <th>Сумма</th>
+                                <th>Комиссия</th>
+                                <th>Итого</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные будут добавлены динамически -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Статистика по ордерам -->
+            <div class="stats-section">
+                <h2>Статистика по ордерам</h2>
+                <div class="stats-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Тип ордера</th>
+                                <th>Количество</th>
+                                <th>Сумма входа</th>
+                                <th>Сумма выхода</th>
+                                <th>Профит</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersStats">
+                            <!-- Данные будут добавлены динамически -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="api.js"></script>
+    <script src="admin.js"></script>
+
+    <style>
+        .income-cards {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .income-card {
+            flex: 1;
+            background-color: #1e2430;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .income-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .income-card.gross {
+            border-left: 4px solid #4caf50;
+        }
+        
+        .income-card.net {
+            border-left: 4px solid #2196f3;
+        }
+        
+        .income-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .income-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .income-card-icon {
+            width: 30px;
+            height: 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .income-card-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+        
+        .income-card-subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .income-card.gross .income-card-value {
+            color: #4caf50;
+        }
+        
+        .income-card.net .income-card-value {
+            color: #2196f3;
+        }
+        
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            .income-cards {
+                flex-direction: column;
+            }
+        }
+        
+        .admin-sidebar-footer {
+            margin-top: auto;
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .jwt-debug-btn {
+            display: flex;
+            align-items: center;
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 8px 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .jwt-debug-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        
+        .icon-debug {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+        
+        /* Иконка для отладки */
+        .icon-debug:before {
+            content: "🔍";
+        }
+    </style>
+</body>
+</html>

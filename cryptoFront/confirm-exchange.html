@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение обмена</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="confirm-exchange.js" type="module"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <button class="back-button" onclick="window.history.back()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <h1 class="page-title">Обмен <span id="fromCurrency"></span> на <span id="toCurrency"></span></h1>
+        </header>
+
+        <div class="confirm-exchange-container">
+            <div class="amount-display">
+                <div class="amount-value">0</div>
+                <div class="currency-code" id="displayFromCurrency">APT</div>
+            </div>
+            <div class="available-amount">
+                Доступно <span id="availableAmount">0</span> <span id="availableCurrency">APT</span>
+            </div>
+        </div>
+    </div>
+
+    <button class="bottom-button" onclick="confirmExchange()">Обменять</button>
+</body>
+</html>

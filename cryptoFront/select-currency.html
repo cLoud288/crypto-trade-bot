@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор валюты</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="select-currency.js" type="module"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <button class="back-button" onclick="window.history.back()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <h1 class="page-title">Выберите валюту</h1>
+        </header>
+
+        <div class="currency-list">
+            <div class="currency-item" onclick="selectCurrency('RUB', 'ruble-rub-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/ruble-rub-logo.png" alt="RUB" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Российский рубль</div>
+                    <div class="currency-code">RUB</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('USDT', 'tether-usdt-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/tether-usdt-logo.png" alt="USDT" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Tether USD</div>
+                    <div class="currency-code">USDT</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('BTC', 'bitcoin-btc-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/bitcoin-btc-logo.png" alt="BTC" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Bitcoin</div>
+                    <div class="currency-code">BTC</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('ETH', 'ethereum-eth-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/ethereum-eth-logo.png" alt="ETH" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Ethereum</div>
+                    <div class="currency-code">ETH</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('USDC', 'usd-coin-usdc-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/usd-coin-usdc-logo.png" alt="USDC" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">USD Coin</div>
+                    <div class="currency-code">USDC</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('BNB', 'bnb-bnb-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/bnb-bnb-logo.png" alt="BNB" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Binance Coin</div>
+                    <div class="currency-code">BNB</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('SOL', 'solana-sol-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/solana-sol-logo.png" alt="SOL" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Solana</div>
+                    <div class="currency-code">SOL</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('ADA', 'cardano-ada-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/cardano-ada-logo.png" alt="ADA" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Cardano</div>
+                    <div class="currency-code">ADA</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('TRX', 'tron-trx-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/tron-trx-logo.png" alt="TRX" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">TRON</div>
+                    <div class="currency-code">TRX</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('DOT', 'polkadot-new-dot-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/polkadot-new-dot-logo.png" alt="DOT" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Polkadot</div>
+                    <div class="currency-code">DOT</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('LTC', 'litecoin-ltc-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/litecoin-ltc-logo.png" alt="LTC" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Litecoin</div>
+                    <div class="currency-code">LTC</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('LINK', 'chainlink-link-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/chainlink-link-logo.png" alt="LINK" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Chainlink</div>
+                    <div class="currency-code">LINK</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('ATOM', 'cosmos-atom-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/cosmos-atom-logo.png" alt="ATOM" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Cosmos</div>
+                    <div class="currency-code">ATOM</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('UNI', 'uniswap-uni-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/uniswap-uni-logo.png" alt="UNI" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Uniswap</div>
+                    <div class="currency-code">UNI</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('ETC', 'ethereum-classic-etc-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/ethereum-classic-etc-logo.png" alt="ETC" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Ethereum Classic</div>
+                    <div class="currency-code">ETC</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('FIL', 'filecoin-fil-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/filecoin-fil-logo.png" alt="FIL" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Filecoin</div>
+                    <div class="currency-code">FIL</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('DOGE', 'dogecoin-doge-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/dogecoin-doge-logo.png" alt="DOGE" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Dogecoin</div>
+                    <div class="currency-code">DOGE</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('AAVE', 'aave-aave-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/aave-aave-logo.png" alt="AAVE" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Aave</div>
+                    <div class="currency-code">AAVE</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('APT', 'aptos-apt-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/aptos-apt-logo.png" alt="APT" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Aptos</div>
+                    <div class="currency-code">APT</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('SUI', 'sui-sui-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/sui-sui-logo.png" alt="SUI" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Sui</div>
+                    <div class="currency-code">SUI</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('GRT', 'the-graph-grt-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/the-graph-grt-logo.png" alt="GRT" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">The Graph</div>
+                    <div class="currency-code">GRT</div>
+                </div>
+            </div>
+
+            <div class="currency-item" onclick="selectCurrency('TON', 'toncoin-ton-logo.png')">
+                <div class="currency-icon">
+                    <img src="images/toncoin-ton-logo.png" alt="TON" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Toncoin</div>
+                    <div class="currency-code">TON</div>
+                </div>
+            </div>
+
+
+            <div class="currency-item" onclick="selectCurrency('OP', 'Optimism.png')">
+                <div class="currency-icon">
+                    <img src="images/optimism-op-logo.png" alt="OP" class="currency-logo">
+                </div>
+                <div class="currency-info">
+                    <div class="currency-name">Optimism</div>
+                    <div class="currency-code">OP</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function selectCurrency(code, icon) {
+            const type = localStorage.getItem('selectingCurrencyType');
+            localStorage.setItem(type + 'Currency', code);
+            localStorage.setItem(type + 'Icon', icon);
+            window.location.href = 'exchange.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Выберите валюту</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="settings-page crypto-settings">
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button class="back-btn" onclick="window.history.back()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="title">Выберите валюту для вывода</div>
+            </div>
+        </header>
+
+        <section class="content-section">
+            <div class="currency-list">
+               
+                <div class="currency-item" data-currency="RUB">
+                    <div class="currency-icon">
+                        <img src="images/ruble-rub-logo.png" alt="RUB">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Российский рубль</div>
+                        <div class="currency-name">RUB</div>
+                    </div>
+                </div>
+               
+                <div class="currency-item" data-currency="BTC">
+                    <div class="currency-icon">
+                        <img src="images/bitcoin-btc-logo.png" alt="BTC">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Bitcoin</div>
+                        <div class="currency-name">BTC</div>
+                    </div>
+                </div>
+
+                <div class="currency-item" data-currency="ETH">
+                    <div class="currency-icon">
+                        <img src="images/ethereum-eth-logo.png" alt="ETH">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Ethereum</div>
+                        <div class="currency-name">ETH</div>
+                    </div>
+                </div>
+
+                <div class="currency-item" data-currency="USDT">
+                    <div class="currency-icon">
+                        <img src="images/tether-usdt-logo.png" alt="USDT">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Tether</div>
+                        <div class="currency-name">USDT</div>
+                    </div>
+                
+                </div>
+
+                <div class="currency-item" data-currency="USDC">
+                    <div class="currency-icon">
+                        <img src="images/usd-coin-usdc-logo.png" alt="USDC">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">USD Coin</div>
+                        <div class="currency-name">USDC</div>
+                    </div>
+                   
+                </div>
+
+                <div class="currency-item" data-currency="BNB">
+                    <div class="currency-icon">
+                        <img src="images/bnb-bnb-logo.png" alt="BNB">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">BNB</div>
+                        <div class="currency-name">BNB</div>
+                    </div>
+                   
+                </div>
+
+                <div class="currency-item" data-currency="SOL">
+                    <div class="currency-icon">
+                        <img src="images/solana-sol-logo.png" alt="SOL">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Solana</div>
+                        <div class="currency-name">SOL</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="TON">
+                    <div class="currency-icon">
+                        <img src="images/toncoin-ton-logo.png" alt="TON">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Toncoin</div>
+                        <div class="currency-name">TON</div>
+                    </div>
+                   
+                </div>
+
+                <div class="currency-item" data-currency="DOGE">
+                    <div class="currency-icon">
+                        <img src="images/dogecoin-doge-logo.png" alt="DOGE">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Dogecoin</div>
+                        <div class="currency-name">DOGE</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="ADA">
+                    <div class="currency-icon">
+                        <img src="images/cardano-ada-logo.png" alt="ADA">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Cardano</div>
+                        <div class="currency-name">ADA</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="TRX">
+                    <div class="currency-icon">
+                        <img src="images/tron-trx-logo.png" alt="TRX">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Tron</div>
+                        <div class="currency-name">TRX</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="DOT">
+                    <div class="currency-icon">
+                        <img src="images/polkadot-new-dot-logo.png" alt="DOT">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Polkadot</div>
+                        <div class="currency-name">DOT</div>
+                    </div>
+
+                </div>
+
+                <div class="currency-item" data-currency="LINK">
+                    <div class="currency-icon">
+                        <img src="images/chainlink-link-logo.png" alt="LINK">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Chainlink</div>
+                        <div class="currency-name">LINK</div>
+                    </div>
+                   
+                </div>
+
+                <div class="currency-item" data-currency="LTC">
+                    <div class="currency-icon">
+                        <img src="images/litecoin-ltc-logo.png" alt="LTC">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Litecoin</div>
+                        <div class="currency-name">LTC</div>
+                    </div>
+                   
+                </div>
+
+                <div class="currency-item" data-currency="UNI">
+                    <div class="currency-icon">
+                        <img src="images/uniswap-uni-logo.png" alt="UNI">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Uniswap</div>
+                        <div class="currency-name">UNI</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="ETC">
+                    <div class="currency-icon">
+                        <img src="images/ethereum-classic-etc-logo.png" alt="ETC">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Ethereum Classic</div>
+                        <div class="currency-name">ETC</div>
+                    </div>
+
+                </div>
+
+                <div class="currency-item" data-currency="APT">
+                    <div class="currency-icon">
+                        <img src="images/aptos-apt-logo.png" alt="APT">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Aptos</div>
+                        <div class="currency-name">APT</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="FIL">
+                    <div class="currency-icon">
+                        <img src="images/filecoin-fil-logo.png" alt="FIL">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Filecoin</div>
+                        <div class="currency-name">FIL</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="ATOM">
+                    <div class="currency-icon">
+                        <img src="images/cosmos-atom-logo.png" alt="ATOM">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Cosmos</div>
+                        <div class="currency-name">ATOM</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="SUI">
+                    <div class="currency-icon">
+                        <img src="images/sui-sui-logo.png" alt="SUI">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Sui</div>
+                        <div class="currency-name">SUI</div>
+                    </div>
+                    
+                </div>
+
+                <div class="currency-item" data-currency="OP">
+                    <div class="currency-icon">
+                        <img src="images/optimism-op-logo.png" alt="OP">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Optimism</div>
+                        <div class="currency-name">OP</div>
+                    </div>
+                   
+                </div>
+
+                <div class="currency-item" data-currency="GRT">
+                    <div class="currency-icon">
+                        <img src="images/the-graph-grt-logo.png" alt="GRT">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">The Graph</div>
+                        <div class="currency-name">GRT</div>
+                    </div>
+                   
+                </div>
+
+                <div class="currency-item" data-currency="AAVE">
+                    <div class="currency-icon">
+                        <img src="images/aave-aave-logo.png" alt="AAVE">
+                    </div>
+                    <div class="currency-info">
+                        <div class="currency-code">Aave</div>
+                        <div class="currency-name">AAVE</div>
+                    </div>
+                   
+                </div>
+
+        </section>
+    </div>
+    <script type="module">
+        document.addEventListener('DOMContentLoaded', () => {
+            const currencyItems = document.querySelectorAll('.currency-item');
+            
+            currencyItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const currency = item.dataset.currency.toLowerCase();
+                    window.location.href = `withdraw.html?currency=${currency}`;
+                });
+                
+                // Добавляем эффект при наведении
+                item.style.cursor = 'pointer';
+                item.addEventListener('mouseover', () => {
+                    item.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                });
+                item.addEventListener('mouseout', () => {
+                    item.style.backgroundColor = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

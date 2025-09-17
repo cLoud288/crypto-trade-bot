@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансы | Админ-панель</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Стили для статусов */
+        .status-created {
+            color: #2196F3;
+            font-weight: bold;
+        }
+        .status-pending {
+            color: #FFC107;
+            font-weight: bold;
+        }
+        
+        .status-completed {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .status-rejected {
+            color: #F44336;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <span>Админ-панель</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-item">
+                    <span>Статистика</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span>Пользователи</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span>Активные ордера</span>
+                </a>
+                <a href="finance.html" class="nav-item active">
+                    <span>Финансы</span>
+                </a>
+                <a href="payments.html" class="nav-item">
+                    <span>Платежки</span>
+                </a>
+                <a href="promo.html" class="nav-item">
+                    <span>Промокоды</span>
+                </a>
+                <a href="requisites.html" class="nav-item">
+                    <span>Рекизиты</span>
+                </a>
+                <a href="access.html" class="nav-item">
+                    <span>Управление доступом</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <div class="search-box">
+                    <input type="text" id="userSearch" placeholder="Поиск по ID или никнейму">
+                </div>
+            </div>
+
+            <!-- Вкладки с историей -->
+            <div class="finance-tabs">
+                <button class="tab-btn active" data-tab="deposits">Депозиты</button>
+                <button class="tab-btn" data-tab="withdrawals">Выводы</button>
+                <button class="tab-btn" data-tab="exchanges">Обмены</button>
+                <button class="tab-btn" data-tab="balance-log">Другое</button>
+            </div>
+
+            <!-- Вкладка с депозитами -->
+            <div id="deposits" class="tab-content active">
+                <div class="filter-container">
+                    <span class="filter-label">Статус:</span>
+                    <select id="depositStatusFilter" class="filter-select">
+                        <option value="all">Все</option>
+                        <option value="opened">Открытые</option>
+                        <option value="closed">Закрытые</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th>Дата</th>
+                                <th>Дата зачисления</th>
+                                <th>Сумма</th>
+                                <th>Реквизиты</th>
+                                <th>Метод</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные будут добавлены динамически -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-container" data-type="deposits">
+                    <button class="pagination-btn" data-action="prev">Назад</button>
+                    <div class="pagination-info">
+                        <span>1 из 1</span>
+                    </div>
+                    <button class="pagination-btn" data-action="next">Вперед</button>
+                </div>
+            </div>
+
+            <!-- Таблица выводов -->
+            <div class="tab-content" id="withdrawals-tab">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th>Сумма</th>
+                                <th>Реквизиты</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="withdrawalsTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">Загрузка выводов...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="withdrawals-pagination"></div>
+            </div>
+
+            <!-- Таблица обменов -->
+            <div class="tab-content" id="exchanges">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th>Дата</th>
+                                <th>Обмен</th>
+                                <th>Курс</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные будут добавлены динамически -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-container" data-type="exchanges">
+                    <button class="pagination-btn" data-action="prev">Назад</button>
+                    <div class="pagination-info">
+                        <span>1 из 1</span>
+                    </div>
+                    <button class="pagination-btn" data-action="next">Вперед</button>
+                </div>
+            </div>
+
+            <!-- История баланса (переименована в "Другое") -->
+            <div class="tab-content" id="balance-log">
+                <div class="finance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th>Тип</th>
+                                <th>Сумма</th>
+                                <th>Комментарий</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-container">
+                    <button class="pagination-btn" data-action="prev">Назад</button>
+                    <div class="pagination-info">Страница <span>1 из 5</span></div>
+                    <button class="pagination-btn" data-action="next">Вперед</button>
+                    <div class="total-count">Всего: 0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления депозита -->
+    <div class="modal" id="depositModal">
+        <div class="modal-content">
+            <h3>Добавить депозит</h3>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>ID пользователя</label>
+                    <input type="text" id="depositUserId">
+                </div>
+                <div class="form-group">
+                    <label>Сумма</label>
+                    <input type="number" id="depositAmount">
+                </div>
+                <div class="form-group">
+                    <label>Метод</label>
+                    <select id="depositMethod">
+                        <option value="card">Банковская карта</option>
+                        <option value="crypto">Криптовалюта</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="depositComment"></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="action-btn cancel">Отмена</button>
+                <button class="action-btn confirm">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления бонуса -->
+    <div class="modal" id="bonusModal">
+        <div class="modal-content">
+            <h3>Добавить бонус</h3>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>ID пользователя</label>
+                    <input type="text" id="bonusUserId">
+                </div>
+                <div class="form-group">
+                    <label>Сумма</label>
+                    <input type="number" id="bonusAmount">
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="bonusComment"></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="action-btn cancel">Отмена</button>
+                <button class="action-btn confirm">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно изменения баланса -->
+    <div class="modal" id="balanceModal">
+        <div class="modal-content">
+            <h3>Изменить баланс</h3>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>ID пользователя</label>
+                    <input type="text" id="balanceUserId">
+                </div>
+                <div class="form-group">
+                    <label>Операция</label>
+                    <select id="balanceOperation">
+                        <option value="add">Добавить</option>
+                        <option value="subtract">Вычесть</option>
+                        <option value="set">Установить</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Сумма</label>
+                    <input type="number" id="balanceAmount">
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="balanceComment"></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="action-btn cancel">Отмена</button>
+                <button class="action-btn confirm">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="finance.js"></script>
+</body>
+</html>

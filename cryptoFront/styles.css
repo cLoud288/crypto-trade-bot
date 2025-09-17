@@ -1,0 +1,5291 @@
+:root {
+    /* Default dark theme values */
+    --tg-theme-bg-color: #1c1c1c;
+    --tg-theme-secondary-bg-color: #2c2c2c;
+    --tg-theme-text-color: #ffffff;
+    --tg-theme-hint-color: #999999;
+    --tg-theme-link-color: #2481cc;
+    --tg-theme-button-color: #2481cc;
+    --accent-color: #8774e1;
+    --positive-color: #4caf50;
+    --negative-color: #ff3b30;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --divider-color: rgba(255, 255, 255, 0.04);
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        /* Default light theme values */
+        --tg-theme-bg-color: #ffffff;
+        --tg-theme-secondary-bg-color: #f1f1f1;
+        --tg-theme-text-color: #000000;
+        --tg-theme-hint-color: #999999;
+        --tg-theme-link-color: #2481cc;
+        --tg-theme-button-color: #2481cc;
+        --accent-color: #8774e1;
+        --positive-color: #4caf50;
+        --negative-color: #ff3b30;
+        --border-color: rgba(0, 0, 0, 0.08);
+        --divider-color: rgba(0, 0, 0, 0.04);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    color: var(--tg-theme-text-color);
+    background-color: var(--tg-theme-bg-color);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    overscroll-behavior: none;
+}
+
+.container {
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    position: relative;
+}
+
+.currency-list {
+    padding-bottom: calc(180px + env(safe-area-inset-bottom));
+}
+
+.trading-list {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+.chart-container {
+    width: 100%;
+    height: 400px;
+    margin: 16px 0;
+    background-color: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+#chart {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+}
+
+.controls-section {
+    margin-top: 16px;
+    margin-bottom: calc(60px + env(safe-area-inset-bottom));
+}
+
+.timeframe-buttons {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.timeframe-buttons::-webkit-scrollbar {
+    display: none;
+}
+
+.tf-button {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-hint-color);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tf-button.active {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.buy-btn,
+.sell-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.buy-btn {
+    background-color: var(--positive-color);
+    color: white;
+}
+
+.sell-btn {
+    background-color: var(--negative-color);
+    color: white;
+}
+
+.active-trades-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 8px;
+}
+
+.trade-item {
+    background-color: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.trade-type {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.trade-type.long {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: var(--positive-color);
+}
+
+.trade-type.short {
+    background-color: rgba(255, 59, 48, 0.15);
+    color: var(--negative-color);
+}
+
+.trade-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.trade-amount {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.price-info {
+    display: flex;
+    gap: 12px;
+    color: var(--tg-theme-hint-color);
+    font-size: 13px;
+}
+
+.opening-price,
+.closing-price {
+    display: flex;
+    gap: 4px;
+}
+
+.trade-result {
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.trade-result .profit {
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.trade-result .profit.positive {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: var(--positive-color);
+}
+
+.trade-result .profit.negative {
+    background-color: rgba(255, 59, 48, 0.15);
+    color: var(--negative-color);
+}
+
+.trade-result .time-left {
+    color: var(--tg-theme-hint-color);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.trade-status {
+    color: var(--tg-theme-hint-color);
+    font-size: 13px;
+    font-style: italic;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Стили для модального окна */
+.order-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    display: none;
+}
+
+.order-modal-content {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--tg-theme-bg-color);
+    padding: 20px;
+    border-radius: 20px 20px 0 0;
+}
+
+.order-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.order-type-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    color: var(--tg-theme-hint-color);
+    cursor: pointer;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--tg-theme-hint-color);
+    font-size: 14px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--tg-theme-secondary-bg-color);
+    border-radius: 10px;
+    background: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-text-color);
+    font-size: 16px;
+    font-weight: 500;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--tg-theme-button-color);
+}
+
+.input-wrapper input::placeholder {
+    color: var(--tg-theme-hint-color);
+}
+
+.currency-label {
+    position: absolute;
+    right: 12px;
+    color: var(--tg-theme-hint-color);
+    font-weight: 500;
+}
+
+.duration-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.duration-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-text-color);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.duration-btn.active {
+    background: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+}
+
+.submit-order-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.submit-order-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.submit-order-btn:active:not(:disabled) {
+    opacity: 0.9;
+}
+
+.trade-details {
+    font-size: 14px;
+    color: var(--tg-theme-text-color);
+}
+
+.trade-amount {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.trade-timer {
+    font-size: 12px;
+    color: var(--tg-theme-hint-color);
+}
+
+.no-trades {
+    padding: 24px;
+    text-align: center;
+    color: var(--tg-theme-hint-color);
+    font-size: 14px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 16px;
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    margin: 0;
+    flex-grow: 1;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Иконки в темной теме */
+[data-theme-params*="dark"] .method-icon img,
+[data-theme-params*="dark"] .back-btn img,
+[data-theme-params*="dark"] .chevron-right {
+    filter: brightness(0) invert(1);
+}
+
+.chevron-right {
+    filter: brightness(0) invert(0.7);
+}
+
+[data-theme-params*="dark"] .chevron-right {
+    filter: brightness(0) invert(1);
+}
+
+.balance-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    padding-top: 40px;
+}
+
+.total-balance {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.title {
+    font-size: 20px;
+}
+
+.balance-title {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 4px;
+}
+
+.balance-amount {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+}
+
+.settings-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: var(--tg-theme-hint-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.balance-section {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.balance-label {
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    color: var(--tg-theme-text-color);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.action-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--tg-theme-button-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: var(--tg-theme-button-text-color) !important;
+}
+
+.action-btn:active {
+    opacity: 0.8;
+}
+
+.content-section {
+    padding: 20px 0;
+}
+
+.section-title {
+    color: var(--accent-color);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-info {
+    color: var(--tg-theme-text-color);
+}
+
+.account-id {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.account-label, .stats-label, .volume-label {
+    color: var(--tg-theme-hint-color);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.stats {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.stats .positive {
+    color: var(--positive-color);
+}
+
+.stats .negative {
+    color: var(--negative-color);
+}
+
+.volume {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.currency-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    transition: background-color 0.2s;
+}
+
+.currency-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.currency-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.crypto-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.crypto-icon, .crypto-icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    color: white;
+    font-size: 20px;
+}
+
+.bitcoin {
+    background-color: #f7931a;
+}
+
+.tether {
+    background-color: #26a17b;
+}
+
+.toncoin {
+    background-color: #0088cc;
+    padding: 8px;
+}
+
+.toncoin svg {
+    width: 100%;
+    height: 100%;
+}
+
+.crypto-info {
+    flex-grow: 1;
+}
+
+.crypto-name {
+    font-size: 16px;
+    color: var(--tg-theme-text-color);
+    text-decoration: none;
+}
+
+.crypto-price {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    text-decoration: none;
+}
+
+.balance-count {
+    font-size: 16px;
+    margin-bottom: 2px;
+    text-decoration: none;
+    color: var(--tg-theme-text-color);
+}
+
+.balance-value {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    text-decoration: none;
+}
+
+.crypto-balance {
+    text-align: right;
+    color: var(--tg-theme-text-color);
+    text-decoration: none;
+}
+
+.settings-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: var(--tg-theme-hint-color);
+    font-size: 14px;
+    padding-bottom: calc(50px + env(safe-area-inset-bottom));
+}
+
+.settings-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+.currency-settings-link {
+    margin-top: 16px;
+}
+
+.-link {
+    margin-top: 16px;
+}
+
+/* Исправление положения иконок в нижнем меню на странице профиля */
+.bottom-menu {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--tg-theme-bg-color);
+    padding: 10px 0;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 100;
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--tg-theme-hint-color);
+    width: 33.33%;
+    padding: 8px 0;
+}
+
+.menu-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 4px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.menu-text {
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Применяем одинаковые стили для всех страниц */
+body.profile-page .bottom-menu .menu-icon,
+.bottom-menu .menu-icon {
+    margin-bottom: 4px;
+}
+
+.bottom-nav-item.active {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+.assets-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5Z' stroke='%23999999' stroke-width='2'/%3E%3Cpath d='M3 10H21' stroke='%23999999' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.menu-item.active .assets-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5Z' stroke='%232481cc' stroke-width='2'/%3E%3Cpath d='M3 10H21' stroke='%232481cc' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.trading-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 3V19C3 20.1046 3.89543 21 5 21H21' stroke='%23999999' stroke-width='2'/%3E%3Cpath d='M7 14L11 10L15 14L21 8' stroke='%23999999' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.menu-item.active .trading-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 3V19C3 20.1046 3.89543 21 5 21H21' stroke='%232481cc' stroke-width='2'/%3E%3Cpath d='M7 14L11 10L15 14L21 8' stroke='%232481cc' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.staking-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L3 7V17L12 22L21 17V7L12 2Z' stroke='%23999999' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.menu-item.active .staking-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L3 7V17L12 22L21 17V7L12 2Z' stroke='%232481cc' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.currency-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.currency-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-radius: 12px;
+}
+
+.currency-item:active {
+    background-color: var(--tg-theme-secondary-bg-color);
+}
+
+.currency-item[data-hidden="true"] {
+    opacity: 0.5;
+}
+
+.currency-item[data-hidden="true"] .currency-icon {
+    background-color: var(--tg-theme-hint-color);
+}
+
+.currency-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.currency-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.currency-info {
+    flex-grow: 1;
+}
+
+.currency-code {
+    font-size: 17px;
+    margin-bottom: 2px;
+    color: var(--tg-theme-text-color);
+}
+
+.visibility-toggle {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--tg-theme-hint-color);
+    opacity: 0.5;
+}
+
+.visibility-toggle.active {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+.eye-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.eye-slash {
+    display: none;
+}
+
+.visibility-toggle:not(.active) .eye-slash {
+    display: block;
+}
+
+.currency-accounts .currency-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    gap: 12px;
+}
+
+.currency-accounts .currency-item.hidden {
+    display: none;
+}
+
+.currency-accounts {
+    margin-bottom: 16px;
+}
+
+.currency-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.currency-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    text-decoration: none;
+    color: var(--tg-theme-text-color);
+    transition: background-color 0.2s ease;
+}
+
+.currency-item:active {
+    opacity: 0.7;
+}
+
+.currency-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.currency-name {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--tg-theme-text-color);
+}
+
+.currency-code {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.currency-balance {
+    font-size: 16px;
+    font-weight: 500;
+    margin-left: 12px;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--tg-theme-text-color);
+}
+
+/* Остальные стили */
+/* Стили для криптовалют */
+.crypto-settings .currency-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.crypto-settings .currency-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.crypto-settings .currency-item {
+    padding: 2px 20px;
+}
+
+.crypto-settings .currency-info {
+    margin-left: 12px;
+}
+
+.crypto-settings .currency-code {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--tg-theme-text-color);
+}
+
+.crypto-settings .currency-name {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+/* Стили для неактивных валют */
+.settings-page .currency-item.inactive {
+    opacity: 0.5;
+}
+
+.settings-page .currency-item.inactive .visibility-toggle {
+    opacity: 1;
+}
+
+/* Стили для криптовалют на главной странице */
+.crypto-list .crypto-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    
+}
+
+.crypto-list .crypto-icon {
+    width: 36px;
+    height: 36px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border-radius: 0;
+}
+
+.crypto-list .crypto-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Специальные стили для Notcoin */
+.crypto-list .crypto-item[data-currency="NOT"] .crypto-icon img {
+    border-radius: 50%;
+    background: #000000;
+    padding: 4px;
+}
+
+.crypto-list{
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+/* Стили для страницы торговли */
+.trading-list {
+    display: flex;
+    flex-direction: column;
+    background: var(--tg-theme-bg-color);
+}
+
+.trading-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--tg-theme-text-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.trading-item:active {
+    background-color: var(--tg-theme-secondary-bg-color);
+}
+
+.trading-pair {
+    display: flex;
+    align-items: center;
+    padding: 2px 8px;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--tg-theme-bg-color);
+}
+
+.trading-list .trading-icon {
+    width: 36px;
+    height: 36px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+}
+
+.trading-list .trading-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: none;
+}
+
+.trading-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.pair-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.pair-subtitle {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 0.1rem;
+}
+
+.pair-price {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.price-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.price-change {
+    font-size: 14px;
+}
+
+.price-change.positive {
+    color: #4CAF50;
+}
+
+.price-change.negative {
+    color: #F44336;
+}
+
+.trading-list .trading-icon img[alt="NOT"] {
+    border-radius: 50%;
+    background: #000000;
+    padding: 4px;
+}
+
+/* Стили для нижнего меню */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--tg-theme-bg-color);
+    border-top: 1px solid var(--tg-theme-hint-color);
+    padding: 8px 0 32px;
+    z-index: 1000;
+    height: 60px;
+    box-sizing: border-box;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--tg-theme-hint-color);
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.bottom-nav-item.active {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+.assets-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5Z' stroke='%23999999' stroke-width='2'/%3E%3Cpath d='M3 10H21' stroke='%23999999' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.trading-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 3V19C3 20.1046 3.89543 21 5 21H21' stroke='%23999999' stroke-width='2'/%3E%3Cpath d='M7 14L11 10L15 14L21 8' stroke='%23999999' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.staking-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L3 7V17L12 22L21 17V7L12 2Z' stroke='%23999999' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--tg-theme-text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-btn:active {
+    opacity: 0.7;
+}
+
+.back-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Стили для страницы профиля */
+.profile-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21' stroke='%23999999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z' stroke='%23999999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.menu-item.active .profile-icon {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21' stroke='%232481cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z' stroke='%232481cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Стили для промокода */
+.promo-section {
+    padding: 16px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.promo-form {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+}
+
+.promo-input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Стили для информационных блоков */
+.info-block {
+    text-align: center;
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+}
+
+.info-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--tg-theme-text-color);
+}
+
+.info-text {
+    font-size: 15px;
+    color: var(--tg-theme-hint-color);
+    line-height: 1.4;
+}
+
+
+/* Общие стили для текста */
+h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5em;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+
+/* Стили для параграфов */
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 1em;
+    color: var(--tg-theme-text-color);
+}
+
+/* Стили для страницы валюты */
+.currency-details {
+    padding: 0 16px;
+    flex-grow: 1;
+}
+
+.currency-header {
+    text-align: center;
+    margin-top: -8px;
+    margin-bottom: 24px;
+}
+
+.currency-title {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 8px;
+}
+
+.currency-page-balance {
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    text-align: center;
+}
+
+.transactions-section {
+    margin-top: 32px;
+}
+
+.section-title {
+    font-size: 16px;
+    color: var(--tg-theme-text-color);
+    margin-bottom: 16px;
+}
+
+.no-transactions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 0;
+}
+
+.no-transactions-icon {
+    margin-bottom: 16px;
+}
+
+.no-transactions-text {
+    color: var(--tg-theme-hint-color);
+    font-size: 14px;
+}
+
+/* Стили для страницы деталей криптовалюты */
+.crypto-details {
+    padding: 0 16px;
+    flex-grow: 1;
+}
+
+.crypto-header {
+    text-align: center;
+    margin-top: -8px;
+    margin-bottom: 24px;
+}
+
+.crypto-title {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 8px;
+}
+
+.crypto-balance-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.crypto-amount {
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.crypto-balance-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.currency-balance {
+    text-align: right;
+    color: var(--tg-theme-text-color);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: border-box;
+}
+
+.bottom-menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--tg-theme-bg-color);
+    padding: 0px 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    height: 60px;
+    box-sizing: border-box;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Стили для верификации */
+.verification-section {
+    padding: 16px;
+    margin-bottom: calc(60px + env(safe-area-inset-bottom));
+}
+
+.verification-item {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.verification-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: var(--tg-theme-text-color);
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.verification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.verification-item {
+    position: relative;
+    background: var(--tg-theme-secondary-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.verification-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.verification-item:hover::before {
+    opacity: 1;
+}
+
+.verification-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.verification-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 4px;
+}
+
+.verification-icon {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tg-theme-bg-color);
+    border-radius: 50%;
+}
+
+.verification-item:hover .verification-icon {
+    transform: scale(1.05);
+    background: rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.verification-text {
+    flex-grow: 1;
+    padding-top: 4px;
+}
+
+.verification-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    margin-bottom: 2px;
+}
+
+.verification-description {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    line-height: 1.3;
+}
+
+.verification-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.verification-input {
+    background: var(--tg-theme-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: var(--tg-theme-text-color);
+    width: 100%;
+    transition: all 0.3s ease;
+    height: 44px;
+}
+
+.verification-input:focus {
+    outline: none;
+    border-color: var(--tg-theme-button-color);
+    background: var(--tg-theme-secondary-bg-color);
+}
+
+.verification-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.verify-button {
+    background: var(--tg-theme-button-color);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    height: 44px;
+}
+
+/* Стили для элемента с паспортными данными */
+.verification-item[data-type="passport"] .verification-content {
+    gap: 8px;
+}
+
+.verification-item[data-type="passport"] .verification-description {
+    color: var(--tg-theme-hint-color);
+    font-size: 14px;
+    margin-top: -2px;
+}
+
+.verification-item[data-type="passport"] .verify-button {
+    margin-top: 4px;
+}
+
+.verify-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+.verify-button:active {
+    transform: scale(0.98);
+}
+
+.verification-item.verified {
+    background: linear-gradient(135deg, 
+        rgba(46, 204, 113, 0.15) 0%,
+        rgba(39, 174, 96, 0.15) 100%
+    );
+    border-color: rgba(46, 204, 113, 0.3);
+}
+
+.verification-item.verified .verification-icon {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+}
+
+.verification-item.verified .verification-label {
+    color: #2ecc71;
+}
+
+.verification-item.verified .verification-description {
+    color: rgba(46, 204, 113, 0.8);
+}
+
+.verification-item.verified .verify-button {
+    display: none;
+}
+
+/* Добавляем анимацию для состояния загрузки */
+.verify-button.loading {
+    position: relative;
+    background: var(--tg-theme-button-color);
+    pointer-events: none;
+}
+
+.verify-button.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: button-loading 0.8s linear infinite;
+}
+
+@keyframes button-loading {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Стили для профиля */
+.profile-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.profile-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    margin-bottom: 8px;
+}
+
+.profile-subtitle {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 16px;
+}
+
+.profile-balance {
+    text-align: center;
+    padding: 20px;
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.balance-title {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 8px;
+}
+
+.balance-amount {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--tg-theme-text-color);
+    margin-bottom: 4px;
+}
+
+.balance-subtitle {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.fortune-wheel-section {
+    padding: 16px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fortune-wheel-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    margin-bottom: 16px;
+}
+
+.spins-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.spins-count {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--tg-theme-hint-color);
+    background: var(--tg-theme-secondary-bg-color);
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.verification-section {
+    margin-top: 32px;
+}
+
+.verification-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.verification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.verification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.verification-item:hover {
+    transform: translateY(-1px);
+}
+
+.verification-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.verification-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.verification-status {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.verification-status.verified {
+    color: var(--positive-color);
+}
+
+.verify-button {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tg-theme-button-text-color);
+    background: var(--tg-theme-button-color);
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.verify-button:hover {
+    opacity: 0.9;
+}
+
+.verify-button:active {
+    opacity: 0.8;
+}
+
+
+/* Стили для страницы торговой пары */
+.pair-header {
+    padding: 0.75rem;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--tg-theme-text-color);
+    border-radius: 8px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.back-button:active {
+    background-color: var(--tg-theme-secondary-bg-color);
+}
+
+.pair-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--tg-theme-bg-color);
+}
+
+.pair-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.pair-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pair-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.pair-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.pair-subtitle {
+    font-size: 0.9rem;
+    color: var(--tg-theme-hint-color);
+    margin-top: 2px;
+}
+
+.price-info {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.current-price {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.price-change {
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
+
+.price-change.positive {
+    color: #26a69a;
+}
+
+.price-change.negative {
+    color: #ef5350;
+}
+
+.chart-container {
+    padding: 8px 0;
+    background: var(--tg-theme-bg-color);
+}
+
+#chart {
+    height: 400px;
+    width: 100%;
+}
+
+.timeframe-selector {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    overflow-x: auto;
+    background: var(--tg-theme-bg-color);
+}
+
+.tf-button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-text-color);
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tf-button.active {
+    background: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+}
+
+.trading-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: var(--tg-theme-bg-color);
+}
+
+.trade-actions {
+    display: flex;
+    gap: 8px;
+    margin: 16px -16px;
+    padding: 0 16px;
+}
+
+.trade-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    color: #ffffff;
+    transition: opacity 0.2s ease;
+}
+
+.trade-btn:active {
+    opacity: 0.8;
+}
+
+.trade-btn.buy {
+    background-color: #26C49F;
+}
+
+.trade-btn.sell {
+    background-color: #F84960;
+}
+
+.trades-section {
+    margin: 16px -16px 0;
+    padding: 0 16px;
+}
+
+.trades-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.trades-header span {
+    color: var(--tg-theme-hint-color);
+    font-size: 15px;
+}
+
+.trades-filter {
+    display: flex;
+    gap: 12px;
+}
+
+.trades-filter span {
+    color: var(--tg-theme-hint-color);
+    font-size: 15px;
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 16px;
+}
+
+.trades-filter span.active {
+    background-color: var(--tg-theme-link-color);
+    color: #ffffff;
+}
+
+.orders-section {
+    margin-top: 8px;
+    background: var(--tg-theme-bg-color);
+}
+
+.orders-header {
+    padding: 0 12px;
+}
+
+.tab-container {
+    display: flex;
+    gap: 16px;
+}
+
+.order-tab {
+    padding: 12px 0;
+    border: none;
+    background: none;
+    color: var(--tg-theme-hint-color);
+    font-size: 0.9rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.order-tab.active {
+    color: var(--tg-theme-button-color);
+}
+
+.order-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--tg-theme-button-color);
+}
+
+.orders-list {
+    min-height: 200px;
+    padding: 12px;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    color: var(--tg-theme-text-color);
+    text-decoration: none;
+}
+
+.back-button:active {
+    opacity: 0.7;
+}
+
+.pair-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.pair-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pair-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.pair-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.pair-subtitle {
+    font-size: 0.9rem;
+    color: var(--tg-theme-hint-color);
+    margin-top: 2px;
+}
+
+.price-info {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.current-price {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.price-change {
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
+
+.pair-info {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    gap: 12px;
+    background: var(--tg-theme-bg-color);
+}
+
+.currency-item,
+.crypto-item {
+    text-decoration: none;
+    color: var(--tg-theme-text-color);
+}
+
+
+/* Deposit and Withdraw Pages Styles */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    margin: 0;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    margin: -8px;
+    cursor: pointer;
+    color: var(--tg-theme-hint-color);
+}
+
+.back-btn:active {
+    opacity: 0.7;
+}
+
+.deposit-methods,
+.withdraw-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 16px;
+}
+
+.deposit-method,
+.withdraw-method {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.deposit-method:active,
+.withdraw-method:active {
+    transform: scale(0.98);
+}
+
+.method-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: var(--tg-theme-button-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.method-icon img {
+    width: 24px;
+    height: 24px;
+    color: var(--tg-theme-button-text-color);
+}
+
+.method-info {
+    flex: 1;
+}
+
+.method-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    margin: 0;
+}
+
+.method-info p {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin: 4px 0 0;
+}
+
+.chevron-right {
+    width: 20px;
+    height: 20px;
+    opacity: 0.5;
+}
+
+/* Amount Pages Styles */
+.amount-container {
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.amount-input-container {
+    margin: 32px 0;
+}
+
+.amount-input {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--tg-theme-text-color);
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: center;
+    outline: none;
+}
+
+.amount-input::placeholder {
+    color: var(--tg-theme-hint-color);
+    opacity: 0.5;
+}
+
+.currency-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.currency-label {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+}
+
+.currency-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    padding: 4px 12px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.amount-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.amount-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    border: none;
+    color: var(--tg-theme-text-color);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.amount-btn:active {
+    opacity: 0.8;
+}
+
+.continue-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--tg-theme-button-color);
+    border: none;
+    color: var(--tg-theme-button-text-color);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 32px;
+}
+
+.continue-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.continue-btn:active:not(:disabled) {
+    opacity: 0.9;
+}
+
+/* Новые стили для верификации */
+.verification-icon {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tg-theme-bg-color);
+    border-radius: 50%;
+}
+
+.verification-label {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.verification-description {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.verify-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--tg-theme-button-color);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.verify-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.verification-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--tg-theme-text-color);
+    line-height: 1.3;
+    text-align: center;
+    padding: 0 16px;
+}
+
+.verification-subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--tg-theme-text-color);
+    line-height: 1.3;
+    text-align: center;
+    padding: 0 16px;
+    margin-top: 24px;
+}
+
+.verify-button:active {
+    opacity: 0.8;
+}
+
+.verification-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.3s ease;
+}
+
+.verification-item.verified {
+    background: var(--positive-color);
+    opacity: 0.8;
+}
+
+.verification-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Стили для страницы обмена */
+.exchange-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    text-align: center;
+    margin: 20px 0;
+    padding: 0 16px;
+}
+
+.exchange-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.exchange-card {
+    background: var(--tg-theme-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.exchange-card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.currency-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.currency-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.exchange-info {
+    flex-grow: 1;
+}
+
+.currency-code {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.currency-amount {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+}
+
+.swap-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2196F3;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    cursor: pointer;
+    margin-top: -28px;
+    margin-right: 16px;
+    margin-bottom: -28px;
+    z-index: 1;
+}
+
+.bottom-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.verification-input:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Text Input Styles */
+.input-label {
+    display: block;
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 8px;
+}
+
+.text-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-text-color);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.text-input:focus {
+    border-color: var(--tg-theme-button-color);
+}
+
+.text-input::placeholder {
+    color: var(--tg-theme-hint-color);
+    opacity: 0.5;
+}
+
+/* Info Block Styles */
+.info-block {
+    margin: 24px 0;
+    padding: 16px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.info-item:not(:last-child) {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-label {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+}
+
+/* Address Input Container */
+.address-input-container {
+    margin: 24px 0;
+}
+
+/* Стили для верификации через VK */
+.verify-vk-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    background-color: #0077FF !important;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.verify-vk-button:active {
+    opacity: 0.8;
+}
+
+.verify-vk-button .button-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+.vk-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.verification-item[data-type="vk"] .verification-icon {
+    background-color: #0077FF;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.verification-item[data-type="vk"] .verification-icon img {
+    width: 100%;
+    height: 100%;
+    filter: brightness(0) invert(1);
+}
+
+.verification-item[data-type="vk"] .verification-description {
+    font-size: 12px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 4px;
+}
+
+/* Стили для шапки страницы */
+.page-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+}
+
+.back-button {
+    background: none;
+    border: none;
+    padding: 8px;
+    color: var(--tg-theme-text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    margin: 0;
+}
+
+/* Стили для списка валют */
+.currency-list {
+    padding: 0 16px;
+}
+
+.currency-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.currency-item:last-child {
+    border-bottom: none;
+}
+
+
+.currency-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.currency-code {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+/* Обновленные стили для страницы обмена */
+.exchange-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    margin: 0;
+}
+
+.exchange-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.exchange-card {
+    background: var(--tg-theme-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.exchange-card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.currency-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.currency-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.exchange-info {
+    flex-grow: 1;
+}
+
+.currency-code {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.currency-amount {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+}
+
+.swap-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2196F3;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    cursor: pointer;
+    margin-top: -28px;
+    margin-right: 16px;
+    margin-bottom: -28px;
+    z-index: 1;
+}
+
+.bottom-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--tg-theme-bg-color, #1c1c1c);
+    color: var(--tg-theme-text-color, #ffffff);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 8px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--tg-theme-text-color, #ffffff);
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.pair-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pair-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pair-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.pair-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.pair-title {
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.coin-name {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color, #999999);
+}
+
+.pair-price {
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-up {
+    color: #26a69a;
+}
+
+.price-down {
+    color: #ef5350;
+}
+
+.chart-container {
+    flex: 1;
+    min-height: 300px;
+    margin: 16px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #131722;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+#chart {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 300px;
+    min-height: 300px;
+    z-index: 1;
+    background-color: #131722;
+}
+
+.controls-section {
+    margin-top: 16px;
+    margin-bottom: calc(60px + env(safe-area-inset-bottom));
+}
+
+.timeframe-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 8px;
+    background-color: var(--tg-theme-secondary-bg-color, #2c2c2c);
+    border-radius: 12px;
+}
+
+.tf-button {
+    position: relative;
+    background: none;
+    border: none;
+    color: var(--tg-theme-hint-color, #999999);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tf-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tf-button.active {
+    color: var(--tg-theme-button-text-color, #ffffff);
+}
+
+.button-highlight {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 2px;
+    background-color: var(--tg-theme-button-color, #2481cc);
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.tf-button.active .button-highlight {
+    opacity: 1;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.buy-btn, .sell-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.buy-btn:active, .sell-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.buy-btn {
+    background-color: #26a69a;
+    color: white;
+}
+
+.sell-btn {
+    background-color: #ef5350;
+    color: white;
+}
+
+.trades-section {
+    background-color: var(--tg-theme-secondary-bg-color, #2c2c2c);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.trades-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.trades-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.trades-filter {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 4px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.filter-btn {
+    position: relative;
+    background: none;
+    border: none;
+    color: var(--tg-theme-hint-color, #999999);
+    padding: 6px 0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.filter-btn.active {
+    background-color: var(--tg-theme-button-color, #2481cc);
+    color: var(--tg-theme-button-text-color, #ffffff);
+}
+
+.trades-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.trade-item {
+    position: relative;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.trade-main-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.trade-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--tg-theme-bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trade-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.trade-details {
+    flex: 1;
+}
+
+.trade-type-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.trade-amounts {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.trade-pair {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.trade-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--tg-theme-bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trade-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.trade-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.trade-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.trade-type {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.trade-type.buy {
+    color: #26a69a;
+}
+
+.trade-type.sell {
+    color: #ef5350;
+}
+
+.trade-price {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.trade-amount {
+    font-size: 13px;
+    color: var(--tg-theme-hint-color, rgba(0, 0, 0, 0.6));
+    padding-left: 8px;
+    /* border-left: 1px solid var(--tg-theme-hint-color, rgba(0, 0, 0, 0.2)); */
+}
+
+.trade-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--tg-theme-bg-color);
+    white-space: nowrap;
+}
+
+.status-badge svg {
+    opacity: 0.9;
+}
+.status-badge.created {
+    color: #26a69a;
+}
+.status-badge.pending {
+    color: #ffc107;
+}
+
+.status-badge.pending svg {
+    stroke: #ffc107;
+}
+
+.status-badge.completed {
+    color: #26a69a;
+}
+
+.status-badge.completed svg {
+    stroke: #26a69a;
+}
+
+.status-badge.cancelled {
+    color: #ef5350;
+}
+
+.status-badge.cancelled svg {
+    stroke: #ef5350;
+}
+
+.status-badge.pending {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.status-badge.completed {
+    background-color: rgba(38, 166, 154, 0.2);
+    color: #26a69a;
+}
+
+.status-badge.cancelled {
+    background-color: rgba(239, 83, 80, 0.2);
+    color: #ef5350;
+}
+
+.trade-time {
+    font-size: 12px;
+    color: var(--tg-theme-hint-color, rgba(0, 0, 0, 0.5));
+}
+
+/* Стили для светлой темы */
+[data-theme-params*="light"] .timeframe-buttons {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme-params*="light"] .tf-button {
+    color: #000000;
+}
+
+[data-theme-params*="light"] .tf-button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme-params*="light"] .tf-button.active {
+    background-color: var(--tg-theme-button-color, #2481cc);
+    color: var(--tg-theme-button-text-color, #ffffff);
+}
+
+[data-theme-params*="light"] .trades-section {
+    background-color: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-theme-params*="light"] .trade-item {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme-params*="light"] .trade-type {
+    opacity: 0.9;
+}
+
+[data-theme-params*="light"] .trade-price {
+    color: #000000;
+}
+
+[data-theme-params*="light"] .trade-amount {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+[data-theme-params*="light"] .trade-time {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme-params*="light"] .status-badge.pending {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #d68102;
+}
+
+[data-theme-params*="light"] .status-badge.completed {
+    background-color: rgba(38, 166, 154, 0.15);
+    color: #1a8577;
+}
+
+[data-theme-params*="light"] .status-badge.cancelled {
+    background-color: rgba(239, 83, 80, 0.15);
+    color: #d32f2f;
+}
+
+[data-theme-params*="light"] .filter-btn {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #000000;
+}
+
+[data-theme-params*="light"] .filter-btn:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme-params*="light"] .filter-btn.active {
+    background-color: var(--tg-theme-button-color, #2481cc);
+    color: var(--tg-theme-button-text-color, #ffffff);
+}
+
+/* Общие стили для обеих тем */
+.trades-section {
+    margin-top: 16px;
+    padding: 0 16px;
+}
+
+.trades-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.trades-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.trades-filter {
+    display: flex;
+    align-items: center;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 1.2em;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.crypto-settings-btn {
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    color: var(--tg-theme-hint-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+.crypto-settings-btn:hover {
+    color: var(--tg-theme-text-color);
+}
+
+.visibility-toggle.active .eye-slash {
+    display: none;
+}
+
+.visibility-toggle:not(.active) .eye-slash {
+    display: block;
+}
+
+.currency-item.inactive {
+    display: none;
+}
+
+.crypto-settings .currency-item.inactive {
+    display: flex;
+    opacity: 0.5;
+}
+
+/* Стили для видимости валют */
+.currency-item.inactive {
+    display: none;
+}
+
+/* В настройках показываем все валюты */
+.crypto-settings .currency-item.inactive {
+    display: flex;
+    opacity: 0.5;
+}
+
+/* Стили для кнопки видимости */
+.visibility-toggle {
+    opacity: 1;
+}
+
+.visibility-toggle:not(.active) {
+    opacity: 0.5;
+}
+
+.visibility-toggle .eye-slash {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.visibility-toggle:not(.active) .eye-slash {
+    opacity: 1;
+}
+
+/* Стили для валют в настройках */
+.crypto-settings .currency-item {
+    opacity: 1;
+}
+
+.crypto-settings .currency-item.inactive {
+    opacity: 0.5;
+}
+
+.amount-input-container {
+    margin-top: 12px;
+    padding: 0 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.amount-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--tg-theme-hint-color);
+    border-radius: 10px;
+    background-color: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.amount-input:focus {
+    border-color: var(--tg-theme-button-color);
+}
+
+.amount-input::placeholder {
+    color: var(--tg-theme-hint-color);
+}
+
+.exchange-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.exchange-card {
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.exchange-card:active {
+    background-color: var(--tg-theme-bg-color);
+}
+
+.exchange-card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.input-with-swap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.amount-input-container {
+    flex: 1;
+}
+
+.amount-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--tg-theme-hint-color);
+    border-radius: 10px;
+    background-color: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.amount-input:focus {
+    border-color: var(--tg-theme-button-color);
+}
+
+.amount-input::placeholder {
+    color: var(--tg-theme-hint-color);
+}
+
+.swap-button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+    background-color: var(--tg-theme-button-color);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    padding: 0;
+}
+
+.swap-button:active {
+    background-color: var(--button-color-active, #1a6ba5);
+}
+
+.currency-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+}
+
+.currency-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.exchange-info {
+    flex-grow: 1;
+}
+
+.currency-code {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.currency-amount {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 4px;
+}
+
+.bottom-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bottom-button:active {
+    background-color: var(--button-color-active, #1a6ba5);
+}
+
+.active-trades {
+    margin-top: 24px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+}
+
+.section-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    margin: 0;
+}
+
+.refresh-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    color: var(--tg-theme-hint-color);
+    cursor: pointer;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.refresh-btn:hover {
+    background-color: var(--tg-theme-secondary-bg-color);
+}
+
+.refresh-btn:active {
+    transform: scale(0.95);
+}
+
+.trades-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trades-filter {
+    display: flex;
+    gap: 2px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    padding: 2px;
+    border-radius: 8px;
+}
+
+.filter-btn {
+    border: none;
+    background: none;
+    padding: 6px 12px;
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+}
+
+.trade-item {
+    position: relative;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.trade-item:last-child {
+    border-bottom: none;
+}
+
+.trade-item.closed {
+    opacity: 0.8;
+}
+
+.trade-item.closed .trade-timer {
+    color: var(--positive-color);
+}
+
+.trade-item.closed.loss .trade-timer {
+    color: var(--negative-color);
+}
+
+.trade-profit {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.trade-profit.positive {
+    color: var(--positive-color);
+}
+
+.trade-profit.negative {
+    color: var(--negative-color);
+}
+
+/* Стили для скрытых валют */
+.crypto-settings .currency-item.inactive {
+    opacity: 0.5;
+}
+
+.currency-item.inactive {
+    display: none;
+}
+
+.crypto-settings .currency-item.inactive {
+    display: flex;
+}
+
+/* Стили для видимости валют */
+.currency-item.inactive {
+    display: none;
+}
+
+/* В настройках показываем все валюты */
+.crypto-settings .currency-item.inactive {
+    display: flex;
+    opacity: 0.5;
+}
+
+/* Стили для кнопки видимости */
+.visibility-toggle {
+    opacity: 0.5;
+}
+
+.visibility-toggle.active {
+    opacity: 1;
+}
+
+.visibility-toggle .eye-slash {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.visibility-toggle:not(.active) .eye-slash {
+    opacity: 1;
+}
+
+/* Стили для валют в настройках */
+.crypto-settings .currency-item {
+    opacity: 1;
+}
+
+.crypto-settings .currency-item.inactive {
+    opacity: 0.5;
+}
+
+/* Стили для списка сделок */
+.active-trades {
+    margin-top: 20px;
+    background: var(--tg-theme-secondary-bg-color, #2c2c2c);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-left h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--tg-theme-text-color, #ffffff);
+}
+
+.refresh-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--tg-theme-hint-color, #aaaaaa);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--tg-theme-text-color, #ffffff);
+}
+
+.refresh-btn.rotating svg {
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.trades-filter {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 4px;
+}
+
+.trades-filter::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid var(--tg-theme-hint-color, #aaaaaa);
+    padding: 6px 10px;
+    border-radius: 16px;
+    color: var(--tg-theme-hint-color, #aaaaaa);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    min-width: fit-content;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.filter-btn.active {
+    background: var(--tg-theme-button-color, #2ea6ff);
+    border-color: var(--tg-theme-button-color, #2ea6ff);
+    color: var(--tg-theme-button-text-color, #ffffff);
+}
+
+.trades-list-container {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.trade-item {
+    background: var(--tg-theme-bg-color, #1c1c1c);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.trade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.trade-type-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trade-type {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.trade-type.long {
+    background: rgba(46, 189, 133, 0.2);
+    color: #2ebd85;
+}
+
+.trade-type.short {
+    background: rgba(246, 70, 93, 0.2);
+    color: #f6465d;
+}
+
+.trade-amount {
+    color: var(--tg-theme-text-color, #ffffff);
+    font-size: 14px;
+}
+
+.trade-result {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.profit-positive {
+    color: #2ebd85;
+}
+
+.profit-negative {
+    color: #f6465d;
+}
+
+.profit-neutral {
+    color: var(--tg-theme-hint-color, #aaaaaa);
+}
+
+.trade-details {
+    font-size: 14px;
+}
+
+.price-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.opening-price,
+.closing-price {
+    display: flex;
+    justify-content: space-between;
+}
+
+.label {
+    color: var(--tg-theme-hint-color, #aaaaaa);
+}
+
+.value {
+    color: var(--tg-theme-text-color, #ffffff);
+}
+
+.time-left {
+    color: var(--tg-theme-text-color, #ffffff);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.no-trades,
+.error-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 0;
+    color: var(--tg-theme-hint-color, #aaaaaa);
+    text-align: center;
+}
+
+.no-trades svg,
+.error-message svg {
+    opacity: 0.5;
+}
+
+.error-message {
+    background-color: rgba(255, 59, 48, 0.1);
+    color: var(--negative-color);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 16px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Стили для модального окна */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--tg-theme-bg-color);
+    border-radius: 12px;
+    padding: 20px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content h2 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card-details {
+    background-color: var(--tg-theme-secondary-bg-color);
+    padding: 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.copy-button {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.instructions {
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.instructions p {
+    margin: 8px 0;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.primary-button {
+    flex: 1;
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.secondary-button {
+    flex: 1;
+    background-color: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-text-color);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Стили для сообщений */
+.message,
+.error-message {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 1001;
+    animation: fadeInOut 3s ease-in-out;
+}
+
+.message {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+}
+
+.error-message {
+    background-color: #ff3b30;
+    color: white;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translate(-50%, 20px); }
+    15% { opacity: 1; transform: translate(-50%, 0); }
+    85% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -20px); }
+}
+
+/* Стили для модального окна депозита */
+.deposit-modal {
+    max-width: 500px;
+    background-color: var(--tg-theme-bg-color);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.close-button {
+    background: none;
+    border: none;
+    color: var(--tg-theme-hint-color);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+    margin: -8px;
+    transition: color 0.2s;
+}
+
+.close-button:hover {
+    color: var(--tg-theme-text-color);
+}
+
+.amount-input-container {
+    position: relative;
+    margin-bottom: 24px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--tg-theme-hint-color);
+    transition: border-color 0.2s;
+}
+
+.amount-input-container:focus-within {
+    border-color: var(--tg-theme-button-color);
+}
+
+.amount-input {
+    flex: 1;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--tg-theme-text-color);
+    outline: none;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.amount-input::-webkit-inner-spin-button,
+.amount-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.currency-label {
+    font-size: 16px;
+    color: var(--tg-theme-hint-color);
+    margin-left: 8px;
+    user-select: none;
+}
+
+.quick-amounts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.quick-amount {
+    background-color: var(--tg-theme-secondary-bg-color);
+    border: 1px solid var(--tg-theme-hint-color);
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--tg-theme-text-color);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-amount:hover {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border-color: var(--tg-theme-button-color);
+}
+
+.quick-amount.selected {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border-color: var(--tg-theme-button-color);
+}
+
+.modal-footer {
+    margin-top: 24px;
+}
+
+.continue-button {
+    width: 100%;
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.continue-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--tg-theme-hint-color);
+}
+
+.continue-button:not(:disabled):hover {
+    filter: brightness(1.1);
+}
+
+.continue-button:active:not(:disabled) {
+    transform: translateY(1px);
+    filter: brightness(0.9);
+}
+
+/* Стили для методов депозита */
+.page-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    margin: 0 0 24px 60px;
+}
+
+.deposit-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.deposit-method {
+    cursor: pointer;
+    padding: 15px;
+    border: 1px solid var(--tg-theme-hint-color, #ccc);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    background: var(--tg-theme-bg-color, #fff);
+}
+
+.deposit-method:hover {
+    background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+}
+
+.method-icon {
+    width: 48px;
+    height: 48px;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.method-icon img {
+    width: 32px;
+    height: 32px;
+}
+
+.method-info h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--tg-theme-text-color, #000);
+}
+
+.method-info p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: var(--tg-theme-hint-color, #999);
+}
+
+.chevron-right {
+    width: 20px;
+    height: 20px;
+    opacity: 0.5;
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    margin: 16px 0 16px 16px;
+}
+
+.deposit-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.chevron-right {
+    filter: brightness(0) invert(0.7);
+}
+
+.method-icon {
+    background-color: var(--tg-theme-button-text-color);
+}
+
+.transaction-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.transaction-actions .action-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.transaction-actions .confirm-payment {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+}
+
+.transaction-actions .cancel-payment {
+    background-color: var(--negative-color, #F84960);
+    color: #ffffff;
+}
+
+.transaction-status {
+    font-size: 12px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 2px;
+}
+
+.transaction-item {
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 8px;
+}
+
+.transaction-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.transaction-left {
+    flex: 1;
+}
+
+.transaction-type {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    margin-bottom: 4px;
+}
+
+.transaction-info {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.transaction-status {
+    font-size: 13px;
+    color: var(--tg-theme-hint-color);
+}
+
+.transaction-date {
+    font-size: 13px;
+    color: var(--tg-theme-hint-color);
+}
+
+.transaction-right {
+    text-align: right;
+}
+
+.transaction-amount {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.transaction-amount.positive {
+    color: var(--positive-color, #4CAF50);
+}
+
+.transaction-amount.negative {
+    color: var(--negative-color, #F44336);
+}
+
+.transaction-actions {
+    margin-top: 8px;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.action-btn:active {
+    opacity: 0.7;
+}
+
+.confirm-payment {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+}
+
+.cancel-payment {
+    background-color: var(--negative-color, #F44336);
+    color: white;
+}
+
+.no-transactions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    color: var(--tg-theme-hint-color);
+}
+
+.no-transactions-icon {
+    margin-bottom: 16px;
+}
+
+.no-transactions-text {
+    font-size: 16px;
+}
+
+/* Стили для страницы обмена */
+.exchange-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.exchange-section {
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.section-title {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 12px;
+}
+
+.amount-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--tg-theme-bg-color);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.amount-input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 20px;
+    color: var(--tg-theme-text-color);
+    outline: none;
+    padding: 0;
+}
+
+.selected-currency {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: var(--tg-theme-bg-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.selected-currency img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.selected-currency span {
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+}
+
+.available-balance {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.exchange-rate {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 8px;
+}
+
+.swap-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--tg-theme-button-color);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.swap-button svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--tg-theme-button-text-color);
+}
+
+/* Модальное окно выбора валюты */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 1000;
+}
+
+.modal-content {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--tg-theme-bg-color);
+    border-radius: 12px 12px 0 0;
+    padding: 20px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--tg-theme-hint-color);
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    color: var(--tg-theme-text-color);
+    margin: 0;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    color: var(--tg-theme-hint-color);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Стили для списка валют в модальном окне */
+.currency-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.currency-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.currency-item:active {
+    opacity: 0.7;
+}
+
+.currency-item img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.currency-info {
+    flex: 1;
+}
+
+.currency-name {
+    font-size: 16px;
+    color: var(--tg-theme-text-color);
+    margin-bottom: 2px;
+}
+
+.currency-code {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.currency-balance {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    text-align: right;
+}
+
+/* Кнопка обмена */
+.bottom-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.bottom-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Обновленные стили для страницы обмена */
+.exchange-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 80px; /* Для кнопки внизу */
+}
+
+.exchange-section {
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 16px;
+}
+
+.amount-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--tg-theme-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.amount-input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    outline: none;
+    padding: 0;
+    width: 100%;
+    text-align: left;
+}
+
+.amount-input::placeholder {
+    color: var(--tg-theme-hint-color);
+    opacity: 0.5;
+}
+
+.selected-currency {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--tg-theme-bg-color);
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 100px;
+    justify-content: center;
+}
+
+.selected-currency img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.selected-currency span {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--tg-theme-text-color);
+}
+
+.available-balance {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 8px;
+}
+
+.exchange-rate {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 12px;
+    text-align: center;
+}
+
+.swap-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--tg-theme-button-color);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    cursor: pointer;
+    padding: 0;
+    margin: -24px 0;
+    z-index: 1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.swap-button:active {
+    transform: scale(0.95);
+}
+
+.swap-button svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--tg-theme-button-text-color);
+}
+
+.bottom-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.bottom-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bottom-button:active:not(:disabled) {
+    opacity: 0.9;
+}
+
+/* Обновленные стили для страницы обмена */
+.exchange-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 80px;
+}
+
+.exchange-section {
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 16px;
+}
+
+.amount-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--tg-theme-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.amount-input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    outline: none;
+    padding: 0;
+}
+
+.currency-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--tg-theme-secondary-bg-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--tg-theme-text-color);
+}
+
+.currency-selector img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.currency-selector span {
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.chevron-icon {
+    stroke: var(--tg-theme-hint-color);
+}
+
+.available-balance {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 12px;
+}
+
+.exchange-rate {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Модальное окно выбора валюты */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--tg-theme-bg-color);
+    border-radius: 20px 20px 0 0;
+    padding: 24px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    margin: 0;
+}
+
+.close-button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--tg-theme-secondary-bg-color);
+    border: none;
+    color: var(--tg-theme-hint-color);
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-container {
+    margin: 0 0 16px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-text-color);
+    font-size: 16px;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: var(--tg-theme-hint-color);
+}
+
+.currency-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.currency-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.currency-item:active {
+    transform: scale(0.98);
+    opacity: 0.8;
+}
+
+.currency-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.currency-item-info {
+    flex: 1;
+}
+
+.currency-item-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+    margin-bottom: 4px;
+}
+
+.currency-item-balance {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+}
+
+.bottom-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bottom-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bottom-button:active:not(:disabled) {
+    opacity: 0.8;
+}
+
+/* Обновленные стили для страницы обмена */
+.exchange-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 90px;
+}
+
+.exchange-section {
+    background: var(--tg-theme-bg-color);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.section-title {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-bottom: 12px;
+}
+
+.amount-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+
+.amount-input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--tg-theme-text-color);
+    outline: none;
+    padding: 0;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.amount-input::placeholder {
+    color: var(--tg-theme-hint-color);
+    opacity: 0.5;
+}
+
+.currency-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--tg-theme-bg-color);
+    border-radius: 10px;
+    cursor: pointer;
+    min-width: 90px;
+    border: none;
+}
+
+.currency-selector:active {
+    opacity: 0.7;
+}
+
+.currency-selector img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.currency-selector span {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--tg-theme-text-color);
+}
+
+.chevron-icon {
+    stroke: var(--tg-theme-hint-color);
+    width: 16px;
+    height: 16px;
+}
+
+.available-balance {
+    font-size: 13px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 8px;
+    padding-left: 4px;
+}
+
+.exchange-rate {
+    font-size: 13px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 8px;
+    text-align: center;
+}
+
+.swap-button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--tg-theme-button-color);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    cursor: pointer;
+    padding: 0;
+    margin: -22px 0;
+    z-index: 1;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.swap-button:active {
+    opacity: 0.8;
+    transform: scale(0.95);
+}
+
+.swap-button svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--tg-theme-button-text-color);
+}
+
+/* Модальное окно выбора валюты */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 360px;
+    background: var(--tg-theme-bg-color);
+    border-radius: 16px;
+    padding: 20px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+
+
+.container-1 {
+    text-align: center;
+    background-color: var(--tg-theme-secondary-bg-color);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.wheel-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.arrow {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    z-index: 2;
+}
+
+.arrow::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -16px;
+    border-style: solid;
+    border-width: 22px 16px 0 16px;
+    border-color: #000000 transparent transparent transparent;
+}
+
+.arrow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -15px;
+    border-style: solid;
+    border-width: 20px 15px 0 15px;
+    border-color: #E53935 transparent transparent transparent;
+}
+
+#spinButton {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    background-color: #2196F3;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#spinButton:hover {
+    background-color: #1976D2;
+}
+
+#spinButton:active {
+    transform: translateY(1px);
+    background-color: #1565C0;
+}
+
+#result {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+}
+
+/* Остальные стили остаются без изменений */
+
+.transaction-address {
+    font-size: 12px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 4px;
+    word-break: break-all;
+    font-family: monospace;
+}
+
+.transaction-status.pending {
+    color: var(--tg-theme-hint-color);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.transaction-status.completed {
+    color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.transaction-wallet-info {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.wallet-label {
+    color: var(--tg-theme-hint-color);
+    margin-right: 8px;
+}
+
+.wallet-address {
+    font-family: monospace;
+    word-break: break-all;
+}
+
+.wheel-container {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    aspect-ratio: 1;
+    position: relative;
+}
+
+#wheelCanvas {
+    width: 100%;
+    height: 100%;
+    max-width: 320px;
+    max-height: 320px;
+}
+
+/* Увеличиваем размер колеса фортуны */
+.fortune-wheel-container {
+    width: 100%;
+    max-width: 350px; /* Было 300px */
+    margin: 0 auto 30px;
+    position: relative;
+}
+
+.fortune-wheel {
+    width: 100%;
+    height: auto;
+    max-width: 350px; /* Было 300px */
+    max-height: 350px; /* Было 300px */
+    margin: 0 auto;
+    position: relative;
+}
+
+.wheel-canvas {
+    width: 100%;
+    height: auto;
+    max-width: 350px; /* Было 300px */
+    max-height: 350px; /* Было 300px */
+}
+
+/* Стили для верифицированных элементов */
+.verification-item.verified {
+    background-color: rgba(76, 175, 80, 0.1);
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+.verification-check {
+    color: #4CAF50;
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verification-confirmed-message {
+    color: #4CAF50;
+    font-weight: 500;
+    text-align: center;
+    padding: 10px;
+    background-color: rgba(76, 175, 80, 0.05);
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.verified-button {
+    background-color: #4CAF50 !important;
+    opacity: 0.8;
+    cursor: default !important;
+}
+
+/* Скрываем элементы ввода для верифицированных элементов */
+.verification-item.verified .verification-input-group {
+    display: none;
+}
+
+/* Стили для иконок верификации */
+.verification-item.verified .verification-icon {
+    color: #4CAF50;
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+/* Дополнительные стили для верифицированных элементов */
+.verification-item.verified {
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.1);
+    transition: all 0.3s ease;
+}
+
+.verification-item.verified:hover {
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+}
+
+.verification-item.verified .verification-label {
+    color: #4CAF50;
+}
+
+.verification-item.verified .verification-description {
+    display: none;
+}
+
+/* Анимация для галочки */
+@keyframes check-appear {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.verification-check {
+    animation: check-appear 0.5s ease forwards;
+}

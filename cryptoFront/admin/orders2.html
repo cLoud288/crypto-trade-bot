@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Активные ордера | Админ-панель</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <span>Админ-панель</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="icon-dashboard"></i>
+                    <span>Статистика</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <i class="icon-users"></i>
+                    <span>Пользователи</span>
+                </a>
+                <a href="orders.html" class="nav-item active">
+                    <i class="icon-orders"></i>
+                    <span>Активные ордера</span>
+                </a>
+                <a href="finance.html" class="nav-item">
+                    <i class="icon-finance"></i>
+                    <span>Финансы</span>
+                </a>
+                <a href="promo.html" class="nav-item">
+                    <i class="icon-promo"></i>
+                    <span>Промокоды</span>
+                </a>
+                <a href="requisites.html" class="nav-item">
+                    <i class="icon-wheel"></i>
+                    <span>Рекизиты</span>
+                </a>
+                <a href="access.html" class="nav-item">
+                    <i class="icon-lock"></i>
+                    <span>Управление доступом</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <!-- Статистика ордеров -->
+            <div class="stats-cards">
+                <div class="stats-card">
+                    <div class="stats-card-header">Активные ордера</div>
+                    <div class="stats-card-value" id="totalActiveOrders">0</div>
+                    <div class="stats-card-subtitle">На сумму: <span id="totalOrdersAmount">₽ 0</span></div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-card-header">Long позиции</div>
+                    <div class="stats-card-value" id="longOrdersCount">0</div>
+                    <div class="stats-card-subtitle">На сумму: <span id="longOrdersAmount">₽ 0</span></div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-card-header">Short позиции</div>
+                    <div class="stats-card-value" id="shortOrdersCount">0</div>
+                    <div class="stats-card-subtitle">На сумму: <span id="shortOrdersAmount">₽ 0</span></div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-card-header">Потенциальный профит</div>
+                    <div class="stats-card-value" id="potentialProfit">$ 0</div>
+                    <div class="stats-card-subtitle">При текущих ценах</div>
+                </div>
+            </div>
+
+            <!-- Список активных ордеров -->
+            <div class="active-orders">
+                <div class="orders-header">
+                    <h2>Активные ордера</h2>
+                    <div class="orders-actions">
+                        <button class="action-btn close-all" id="closeAllBtn">Закрыть все</button>
+                        <div class="filter-group">
+                            <select id="pairFilter" class="filter-select">
+                                <option value="all">Все пары</option>
+                                <option value="BTCUSDT">BTC/USDT</option>
+                                <option value="ETHUSDT">ETH/USDT</option>
+                            </select>
+                            <select id="typeFilter" class="filter-select">
+                                <option value="all">Все типы</option>
+                                <option value="long">Long</option>
+                                <option value="short">Short</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="orders-list" id="ordersContainer">
+                    <table id="ordersTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th data-sort="date">Дата</th>
+                                <th>Пара</th>
+                                <th>Тип</th>
+                                <th data-sort="price">Цена</th>
+                                <th data-sort="amount">Количество</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные будут добавлены динамически -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Модальные окна -->
+            <div class="modal" id="closeOrderModal">
+                <div class="modal-content">
+                    <h3>Закрытие ордера</h3>
+                    <div class="modal-form">
+                        <div class="form-group">
+                            <label>Цена закрытия</label>
+                            <input type="number" id="closePrice" placeholder="Введите цену">
+                        </div>
+                        <div class="form-group">
+                            <label>Тип закрытия</label>
+                            <select id="closeType">
+                                <option value="market">По рынку</option>
+                                <option value="custom">Своя цена</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Комментарий</label>
+                            <input type="text" id="closeComment" placeholder="Причина закрытия">
+                        </div>
+                        <div class="modal-actions">
+                            <button class="modal-btn cancel">Отмена</button>
+                            <button class="modal-btn confirm">Закрыть ордер</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal" id="closeAllModal">
+                <div class="modal-content">
+                    <h3>Закрытие всех ордеров</h3>
+                    <div class="modal-form">
+                        <div class="form-group">
+                            <label>Тип закрытия</label>
+                            <select id="closeAllType">
+                                <option value="market">По рынку</option>
+                                <option value="profit">В плюс</option>
+                                <option value="loss">В минус</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Процент (для плюс/минус)</label>
+                            <input type="number" id="closeAllPercent" placeholder="Например: 2.5">
+                        </div>
+                        <div class="form-group">
+                            <label>Комментарий</label>
+                            <input type="text" id="closeAllComment" placeholder="Причина закрытия">
+                        </div>
+                        <div class="modal-actions">
+                            <button class="modal-btn cancel">Отмена</button>
+                            <button class="modal-btn confirm">Закрыть все</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="orders.js"></script>
+</body>
+</html>

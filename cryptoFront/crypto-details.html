@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        let tg = window.Telegram.WebApp;
+        document.documentElement.style.setProperty('--tg-theme-bg-color', tg.backgroundColor);
+        document.documentElement.style.setProperty('--tg-theme-text-color', tg.textColor);
+        document.documentElement.style.setProperty('--tg-theme-hint-color', tg.hint_color || '#999999');
+        document.documentElement.style.setProperty('--tg-theme-secondary-bg-color', tg.secondary_bg_color || '#f1f1f1');
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="./crypto-details.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+        </header>
+
+        <div class="crypto-details">
+            <div class="crypto-header">
+                <div class="crypto-title">Баланс <span id="cryptoCode">BTC</span></div>
+                <div class="crypto-balance-container">
+                    <span class="crypto-amount">0</span>
+                    <img id="cryptoIcon" src="images/bitcoin-btc-logo.png" alt="BTC" class="crypto-balance-icon">
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn" onclick="window.location.href='select-deposit-currency.html'">
+                    <div class="action-icon">↑</div>
+                    <div>Пополнить</div>
+                </button>
+                <button class="action-btn" onclick="window.location.href='withdraw.html'">
+                    <div class="action-icon">↓</div>
+                    <div>Вывести</div>
+                </button>
+                <button class="action-btn" onclick="window.location.href='exchange.html'">
+                    <div class="action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 3l4 4-4 4"/>
+                            <path d="M20 7H4"/>
+                            <path d="M8 21l-4-4 4-4"/>
+                            <path d="M4 17h16"/>
+                        </svg>
+                    </div>
+                    <div>Обменять</div>
+                </button>
+            </div>
+
+            <div class="transactions-section">
+                <div class="section-title">Транзакции</div>
+                <div class="no-transactions">
+                    <div class="no-transactions-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="8" fill="var(--tg-theme-secondary-bg-color)"/>
+                            <path d="M14 18H34M14 24H34M14 30H34" stroke="var(--tg-theme-hint-color)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="no-transactions-text">Нет операций по балансу</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-menu">
+            <a href="index.html" class="menu-item">
+                <div class="menu-icon assets-icon"></div>
+                <div class="menu-text">Активы</div>
+            </a>
+            <a href="trading.html" class="menu-item">
+                <div class="menu-icon trading-icon"></div>
+                <div class="menu-text">Торговля</div>
+            </a>
+            <a href="profile.html" class="menu-item">
+                <div class="menu-icon profile-icon"></div>
+                <div class="menu-text">Профиль</div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Конфигурация криптовалют
+        const cryptoConfig = {
+            'BTC': { name: 'Bitcoin', icon: 'bitcoin-btc-logo.png' },
+            'ETH': { name: 'Ethereum', icon: 'ethereum-eth-logo.png' },
+            'USDT': { name: 'Tether', icon: 'tether-usdt-logo.png' },
+            'USDC': { name: 'USD Coin', icon: 'usd-coin-usdc-logo.png' },
+            'BNB': { name: 'BNB', icon: 'bnb-bnb-logo.png' },
+            'SOL': { name: 'Solana', icon: 'solana-sol-logo.png' },
+            'TON': { name: 'Toncoin', icon: 'toncoin-ton-logo.png' },
+            'DOGE': { name: 'Dogecoin', icon: 'dogecoin-doge-logo.png' },
+            'ADA': { name: 'Cardano', icon: 'cardano-ada-logo.png' },
+            'TRX': { name: 'Tron', icon: 'tron-trx-logo.png' },
+            'DOT': { name: 'Polkadot', icon: 'polkadot-new-dot-logo.png' },
+            'LINK': { name: 'Chainlink', icon: 'chainlink-link-logo.png' },
+            'LTC': { name: 'Litecoin', icon: 'litecoin-ltc-logo.png' },
+            'UNI': { name: 'Uniswap', icon: 'uniswap-uni-logo.png' },
+            'ETC': { name: 'Ethereum Classic', icon: 'ethereum-classic-etc-logo.png' },
+            'APT': { name: 'Aptos', icon: 'aptos-apt-logo.png' },
+            'FIL': { name: 'Filecoin', icon: 'filecoin-fil-logo.png' },
+            'ATOM': { name: 'Cosmos', icon: 'cosmos-atom-logo.png' },
+            'SUI': { name: 'Sui', icon: 'sui-sui-logo.png' },
+            'OP': { name: 'Optimism', icon: 'Optimism.png' },
+            'GRT': { name: 'The Graph', icon: 'the-graph-grt-logo.png' },
+            'AAVE': { name: 'Aave', icon: 'aave-aave-logo.png' },
+        };
+
+        // Получаем код криптовалюты из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const crypto = urlParams.get('crypto') || 'BTC';
+        
+        // Устанавливаем код криптовалюты в заголовок
+        document.getElementById('cryptoCode').textContent = crypto;
+        
+        // Устанавливаем иконку криптовалюты
+        const cryptoData = cryptoConfig[crypto];
+        if (cryptoData) {
+            document.getElementById('cryptoIcon').src = `images/${cryptoData.icon}`;
+            document.getElementById('cryptoIcon').alt = crypto;
+        }
+
+        // Инициализация Telegram WebApp
+        tg.ready();
+        tg.expand();
+    </script>
+</body>
+</html>

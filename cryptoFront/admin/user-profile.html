@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя | Админ-панель</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #666;
+            margin-right: 20px;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .profile-username {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .profile-id {
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .stat-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 30px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .verification-status {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .verification-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            flex: 1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .verification-item.verified {
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .verification-item.not-verified {
+            border-left: 4px solid #F44336;
+        }
+        
+        .verification-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .verification-title i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .verification-title.verified i {
+            color: #4CAF50;
+        }
+        
+        .verification-title.not-verified i {
+            color: #F44336;
+        }
+        
+        .verification-value {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .transaction-list {
+            margin-bottom: 30px;
+        }
+        
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .transaction-info {
+            flex: 1;
+        }
+        
+        .transaction-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .transaction-date {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .transaction-amount {
+            font-weight: bold;
+        }
+        
+        .transaction-amount.positive {
+            color: #4CAF50;
+        }
+        
+        .transaction-amount.negative {
+            color: #F44336;
+        }
+        
+        .login-history {
+            margin-bottom: 30px;
+        }
+        
+        .login-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--admin-border);
+            background-color: var(--admin-card);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .login-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 123, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #007bff;
+        }
+        
+        .login-info {
+            flex: 1;
+        }
+        
+        .login-date {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .login-device {
+            font-size: 14px;
+            color: var(--admin-text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 300px;
+        }
+        
+        .login-ip {
+            font-size: 14px;
+            color: var(--admin-text-secondary);
+            margin-left: 15px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--admin-text-secondary);
+            background-color: var(--admin-card);
+            border-radius: 8px;
+        }
+        
+        .error-message {
+            text-align: center;
+            padding: 20px;
+            color: #f44336;
+            background-color: rgba(244, 67, 54, 0.1);
+            border-radius: 8px;
+        }
+        
+        .back-button {
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: transparent;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .back-button i {
+            margin-right: 8px;
+        }
+        
+        /* Стили для элементов управления историей входов */
+        .login-history-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: var(--admin-bg-secondary);
+            border-radius: 8px;
+        }
+        
+        .filter-input {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--admin-border);
+            background-color: var(--admin-bg);
+            color: var(--admin-text);
+            width: 250px;
+        }
+        
+        .sort-select {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--admin-border);
+            background-color: var(--admin-bg);
+            color: var(--admin-text);
+        }
+        
+        /* Стили для иконок устройств */
+        .icon-apple:before {
+            content: "\f179"; /* Код иконки Apple из Font Awesome */
+        }
+        
+        .icon-android:before {
+            content: "\f17b"; /* Код иконки Android из Font Awesome */
+        }
+        
+        .icon-windows:before {
+            content: "\f17a"; /* Код иконки Windows из Font Awesome */
+        }
+        
+        .icon-linux:before {
+            content: "\f17c"; /* Код иконки Linux из Font Awesome */
+        }
+        
+        /* Стили для IP-адресов */
+        .local-ip {
+            color: #9e9e9e;
+            font-style: italic;
+        }
+        
+        /* Улучшенные стили для элементов истории входов */
+        .login-item {
+            transition: all 0.2s ease;
+        }
+        
+        .login-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Стили для индикатора загрузки */
+        .loading-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: var(--admin-text-secondary);
+            background-color: var(--admin-card);
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .loading-indicator:before {
+            content: "";
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border: 2px solid var(--admin-border);
+            border-top-color: var(--admin-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Стили для таблиц */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--admin-border);
+        }
+        
+        .data-table th {
+            background-color: var(--admin-bg-secondary);
+            font-weight: 500;
+        }
+        
+        .data-table tbody tr:hover {
+            background-color: var(--admin-bg-hover);
+        }
+        
+        /* Стили для статус-бейджей */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-badge.success {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+        
+        .status-badge.pending {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: #FF9800;
+        }
+        
+        .status-badge.danger {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #F44336;
+        }
+        
+        /* Стили для индикатора загрузки */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--admin-text-secondary);
+            font-style: italic;
+        }
+        
+        /* Стили для сообщения об ошибке */
+        .error-message {
+            text-align: center;
+            padding: 20px;
+            color: #F44336;
+            background-color: rgba(244, 67, 54, 0.1);
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        
+        /* Стили для пустого состояния */
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: var(--admin-text-secondary);
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        
+        /* Стили для кнопок действий */
+        .action-btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(145deg, var(--admin-primary), var(--admin-primary-dark));
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .action-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-btn i {
+            font-size: 16px;
+        }
+        
+        .action-btn.balance-btn {
+            background: linear-gradient(145deg, #4CAF50, #43A047);
+        }
+        
+        .action-btn.verify-btn {
+            background: linear-gradient(145deg, #2196F3, #1E88E5);
+        }
+        
+        .action-btn.block-btn {
+            background: linear-gradient(145deg, #F44336, #E53935);
+        }
+        
+        .action-btn.unblock-btn {
+            background: linear-gradient(145deg, #FF9800, #F57C00);
+        }
+        
+        /* Стили для вкладок */
+        .profile-tabs {
+            display: flex;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--admin-border);
+        }
+        
+        .profile-tabs .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--admin-text-secondary);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .profile-tabs .tab:hover {
+            color: var(--admin-text);
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-tabs .tab.active {
+            color: var(--admin-primary);
+            border-bottom-color: var(--admin-primary);
+        }
+        
+        /* Стили для типов ордеров */
+        .trade-long {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .trade-short {
+            color: #F44336;
+            font-weight: bold;
+        }
+        
+        /* Стили для статусов ордеров */
+        .status-open {
+            color: #2196F3;
+            font-weight: bold;
+        }
+        
+        .status-closed {
+            color: #757575;
+        }
+        
+        /* Стили для профита */
+        .profit-positive {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .profit-negative {
+            color: #F44336;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <span>Админ-панель</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="icon-dashboard"></i>
+                    <span>Статистика</span>
+                </a>
+                <a href="users.html" class="nav-item active">
+                    <i class="icon-users"></i>
+                    <span>Пользователи</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <i class="icon-orders"></i>
+                    <span>Активные ордера</span>
+                </a>
+                <a href="finance.html" class="nav-item">
+                    <i class="icon-finance"></i>
+                    <span>Финансы</span>
+                </a>
+                <a href="promo.html" class="nav-item">
+                    <i class="icon-promo"></i>
+                    <span>Промокоды</span>
+                </a>
+                <a href="requisites.html" class="nav-item">
+                    <i class="icon-wheel"></i>
+                    <span>Рекизиты</span>
+                </a>
+                <a href="access.html" class="nav-item">
+                    <i class="icon-lock"></i>
+                    <span>Управление доступом</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <button class="back-button" onclick="window.location.href='users.html'">
+                <i class="icon-arrow-left"></i> Назад к списку пользователей
+            </button>
+            
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div class="profile-info">
+                    <div class="profile-name" id="profileName">Загрузка...</div>
+                    <div class="profile-username" id="profileUsername">@username</div>
+                    <div class="profile-id" id="profileId">ID: -</div>
+                    <div class="profile-tg-id" id="profileTgId">TG ID: -</div>
+                </div>
+                <div class="profile-actions">
+                    <button class="action-btn balance-btn" id="changeBalanceBtn">Изменить баланс</button>
+                    <button class="action-btn verify-btn" id="verifyUserBtn">Верифицировать</button>
+                    <button class="action-btn block-btn" id="blockUserBtn">Заблокировать</button>
+                </div>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <div class="stat-title">Баланс RUB</div>
+                    <div class="stat-value" id="balanceRub">0 ₽</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Общий баланс</div>
+                    <div class="stat-value" id="balanceTotal">0 $</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Доход</div>
+                    <div class="stat-value" id="userIncome">0 $</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Дата регистрации</div>
+                    <div class="stat-value" id="registrationDate">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Последняя активность</div>
+                    <div class="stat-value" id="lastActivity">-</div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Статус верификации</h2>
+            
+            <div class="verification-status">
+                <div class="verification-item" id="phoneVerification">
+                    <div class="verification-title">
+                        <i class="icon-phone"></i>
+                        <span>Телефон</span>
+                    </div>
+                    <div class="verification-value" id="phoneValue">Не верифицирован</div>
+                </div>
+                
+                <div class="verification-item" id="vkVerification">
+                    <div class="verification-title">
+                        <i class="icon-vk"></i>
+                        <span>ВКонтакте</span>
+                    </div>
+                    <div class="verification-value" id="vkValue">Не подключен</div>
+                </div>
+                
+                <div class="verification-item" id="passportVerification">
+                    <div class="verification-title">
+                        <i class="icon-passport"></i>
+                        <span>Паспорт</span>
+                    </div>
+                    <div class="verification-value" id="passportValue">Не верифицирован</div>
+                </div>
+            </div>
+            
+            <!-- Вкладки для разделов профиля -->
+            <div class="profile-tabs">
+                <button class="tab-btn active" data-tab="overview">Обзор</button>
+                <button class="tab-btn" data-tab="deposits">Депозиты</button>
+                <button class="tab-btn" data-tab="withdrawals">Выводы</button>
+                <button class="tab-btn" data-tab="balance-changes">Другое</button>
+            </div>
+            
+            <!-- Контент вкладок -->
+            <div class="tab-content active" id="overview">
+                <h2 class="section-title">Обзор</h2>
+                <div id="loginHistoryList" class="login-history-list">
+                    <div class="loading">Загрузка истории входов...</div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="deposits">
+                <h2 class="section-title">История депозитов</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Дата</th>
+                                <th>Сумма</th>
+                                <th>Метод</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="depositsTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">Загрузка депозитов...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="withdrawals">
+                <h2 class="section-title">История выводов</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Дата</th>
+                                <th>Сумма</th>
+                                <th>Реквизиты</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="withdrawalsTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">Загрузка выводов...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="balance-changes">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Тип</th>
+                                <th>Сумма</th>
+                                <th>Комментарий</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody id="balanceChangesTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">Загрузка данных...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-container" id="balanceChangesPagination">
+                    <button class="pagination-btn" data-action="prev">Назад</button>
+                    <div class="pagination-info">
+                        <span>1 из 1</span>
+                    </div>
+                    <button class="pagination-btn" data-action="next">Вперед</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для изменения баланса -->
+    <div class="modal" id="balanceModal">
+        <div class="modal-content">
+            <h3>Изменить баланс</h3>
+            <div class="modal-form" id="balanceForm">
+                <div class="form-group">
+                    <label>ID пользователя</label>
+                    <input type="text" id="balanceUserId" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Операция</label>
+                    <select id="balanceOperation">
+                        <option value="add">Добавить</option>
+                        <option value="subtract">Вычесть</option>
+                        <option value="set">Установить</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Тип операции</label>
+                    <select id="balanceType">
+                        <option value="regular">Обычная операция</option>
+                        <option value="bonus">Бонус</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Сумма</label>
+                    <input type="number" id="balanceAmount">
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="balanceComment"></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="action-btn cancel">Отмена</button>
+                <button class="action-btn confirm">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="user-profile.js"></script>
+</body>
+</html> 

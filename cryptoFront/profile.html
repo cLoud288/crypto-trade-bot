@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            document.documentElement.style.setProperty('--tg-theme-bg-color', tg.backgroundColor);
+            document.documentElement.style.setProperty('--tg-theme-text-color', tg.textColor);
+            document.documentElement.style.setProperty('--tg-theme-hint-color', tg.hint_color || '#999999');
+            document.documentElement.style.setProperty('--tg-theme-link-color', tg.link_color || '#2481cc');
+            document.documentElement.style.setProperty('--tg-theme-button-color', tg.button_color || '#2481cc');
+            document.documentElement.style.setProperty('--tg-theme-secondary-bg-color', tg.secondary_bg_color || '#f1f1f1');
+        }
+    </script>
+    <script src="profile.js" type="module"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .verification-item.verified {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-color: #4CAF50;
+        }
+        
+        .verification-check {
+            color: #4CAF50;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-left: auto;
+            margin-right: 10px;
+        }
+        
+        .verified-button {
+            background-color: #4CAF50 !important;
+            opacity: 0.8;
+        }
+        
+        .verification-confirmed-message {
+            color: #4CAF50;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body class="profile-page">
+    <div class="container">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1 class="profile-title">Профиль</h1>
+                <p class="profile-subtitle">Добро пожаловать в ваш личный кабинет</p>
+            </div>
+
+            <div class="promo-section">
+                <div class="promo-title">Активация промокода</div>
+                <div class="promo-description">Введите промокод для получения бонуса на ваш баланс</div>
+                <div class="promo-form">
+                    <input type="text" class="promo-input" placeholder="Введите промокод">
+                    <button class="promo-button">Активировать</button>
+                </div>
+            </div>
+
+            <div class="fortune-wheel-section">
+                <div class="spins-info">
+                    <span class="spins-count">Осталось прокруток: 3</span>
+                </div>
+
+                <!-- ------------------------------------------------------------------------------------------- -->
+                <div class="container-1">
+                    <div class="wheel-container">
+                        <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                        <div class="center-circle">
+                            <div class="arrow"></div>
+                        </div>
+                    </div>
+                    <button id="spinButton">Крутить!</button>
+                    <p id="result"> </p>
+                </div>
+                <!-- ------------------------------------------------------------------------------------------ -->
+
+            <div class="verification-section">
+                <h2 class="verification-title">Подтвердите свои данные и получите приятный бонус!</h2>
+                <div class="verification-list">
+                    <div class="verification-item" data-type="phone">
+                        <div class="verification-content">
+                            <div class="verification-header">
+                                <div class="verification-icon">📱</div>
+                                <div class="verification-text">
+                                    <div class="verification-label">Номер телефона</div>
+                                </div>
+                            </div>
+                            <div class="verification-input-group">
+                                <input type="tel" class="verification-input" data-type="phone" placeholder="+7 (___) ___-__-__">
+                                <button class="verify-button">Подтвердить</button>
+                            </div>
+                            <div class="verification-bonus">Бонус за подтверждение: 100₽</div>
+                        </div>
+                    </div>
+
+                    <!-- Закомментируем блок с почтой -->
+                    <!--
+                    <div class="verification-item" data-type="email">
+                        <div class="verification-content">
+                            <div class="verification-header">
+                                <div class="verification-icon">✉️</div>
+                                <div class="verification-text">
+                                    <div class="verification-label">Email адрес</div>
+                                </div>
+                            </div>
+                            <div class="verification-input-group">
+                                <input type="email" class="verification-input" data-type="email" placeholder="example@email.com">
+                                <button class="verify-button">Подтвердить</button>
+                            </div>
+                            <div class="verification-bonus">Бонус за подтверждение: 75₽</div>
+                        </div>
+                    </div>
+                    -->
+
+                    <div class="verification-item" data-type="vk">
+                        <div class="verification-content">
+                            <div class="verification-header">
+                                <div class="verification-icon">
+                                    <img src="assets/icons/vk-logo.svg" alt="VK" class="vk-icon">
+                                </div>
+                                <div class="verification-text">
+                                    <div class="verification-label">Верификация через VK</div>
+                                    <div class="verification-description">Подтвердите личность через ВКонтакте</div>
+                                </div>
+                            </div>
+                            <button class="verify-button verify-vk-button">
+                                <img src="assets/icons/vk-logo.svg" alt="" class="button-icon">
+                                Войти через VK
+                            </button>
+                            <div class="verification-bonus">Бонус за подтверждение: 50₽</div>
+                        </div>
+                    </div>
+
+                    <h3 class="verification-subtitle">Верификация</h3>
+                    <div class="verification-item" data-type="passport">
+                        <div class="verification-content">
+                            <div class="verification-header">
+                                <div class="verification-icon">📄</div>
+                                <div class="verification-text">
+                                    <div class="verification-label">Паспортные данные</div>
+                                </div>
+                            </div>
+                            <button class="verify-button">Верифицировать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-menu">
+        <a href="index.html" class="menu-item">
+            <div class="menu-icon assets-icon"></div>
+            <div class="menu-text">Активы</div>
+        </a>
+        <a href="trading.html" class="menu-item">
+            <div class="menu-icon trading-icon"></div>
+            <div class="menu-text">Торговля</div>
+        </a>
+        <a href="profile.html" class="menu-item active">
+            <div class="menu-icon profile-icon"></div>
+            <div class="menu-text">Профиль</div>
+        </a>
+    </div>
+
+    <script>
+        // Инициализация переменных
+        let spinsLeft = 3;
+        let currentRotation = 0;
+        
+        // Конфигурация призов
+        const prizes = [
+            { value: 100 },
+            { value: 200 },
+            { value: 300 },
+            { value: 400 },
+            { value: 500 },
+            { value: 600 },
+            { value: 700 },
+            { value: 800 }
+        ];
+        
+        // Получаем элементы DOM
+        const wheelButton = document.getElementById('spin-btn');
+        const spinsCountElement = document.querySelector('.spins-count');
+        const wheelCanvas = document.getElementById('fortune-wheel');
+        const wheelCtx = wheelCanvas.getContext('2d');
+        const prizeMessageElement = document.getElementById('prize-message');
+        const prizeAmountElement = document.getElementById('prize-amount');
+
+        // Обновление отображения количества прокруток
+        function updateSpinsCount() {
+            spinsCountElement.textContent = `Осталось прокруток: ${spinsLeft}`;
+        }
+
+        // Получение приза по углу поворота
+        function getPrizeFromAngle(angle) {
+            // Нормализуем угол до положительного значения от 0 до 360
+            angle = ((angle % 360) + 360) % 360;
+            // Определяем сектор (каждый сектор по 45 градусов)
+            const sector = Math.floor(angle / 45);
+            return prizes[sector].value;
+        }
+
+        // Функция вращения колеса
+        function spinWheel() {
+            if (spinsLeft <= 0) {
+                wheelButton.disabled = true;
+                return;
+            }
+
+            wheelButton.disabled = true;
+            
+            // Сбрасываем стили перехода и поворота
+            wheelCanvas.style.transition = 'none';
+            wheelCanvas.style.transform = `rotate(${currentRotation}deg)`;
+            wheelCanvas.offsetHeight; // Форсируем перерисовку
+
+            // Случайное количество полных оборотов (от 5 до 7) плюс случайный угол
+            const fullRotations = (Math.floor(Math.random() * 3) + 5) * 360;
+            const extraDegrees = Math.floor(Math.random() * 360);
+            const spinDegrees = currentRotation + fullRotations + extraDegrees;
+            currentRotation = spinDegrees % 360;
+
+            // Запускаем анимацию
+            wheelCanvas.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+            wheelCanvas.style.transform = `rotate(${spinDegrees}deg)`;
+
+            setTimeout(() => {
+                spinsLeft--;
+                updateSpinsCount();
+                wheelButton.disabled = false;
+                
+                // Определяем выигрыш по конечному углу поворота
+                const prize = getPrizeFromAngle(currentRotation);
+                
+                // Показываем выигрыш
+                setTimeout(() => {
+                    prizeMessageElement.textContent = `Поздравляем! Вы выиграли `;
+                    prizeAmountElement.textContent = `${prize}₽!`;
+                }, 500);
+            }, 5000);
+        }
+
+        // Добавляем обработчик клика
+        wheelButton.addEventListener('click', spinWheel);
+
+        // Инициализация начальных значений
+        updateSpinsCount();
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Функция для скрытия клавиатуры (Вариант 1)
+            function hideKeyboardV1(element) {
+                element.setAttribute('readonly', 'readonly');
+                setTimeout(function() {
+                    element.blur();
+                    element.removeAttribute('readonly');
+                }, 50);
+            }
+
+            // Функция для скрытия клавиатуры (Вариант 2)
+            function hideKeyboardV2(element) {
+                const tempInput = document.createElement('input');
+                tempInput.style.position = 'absolute';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.focus();
+                tempInput.remove();
+                element.blur();
+            }
+
+            // Функция для скрытия клавиатуры (Вариант 3)
+            function hideKeyboardV3(element) {
+                window.scrollTo(0, 0);
+                element.blur();
+            }
+
+            const inputs = document.querySelectorAll('.verification-input, .promo-input');
+            
+            inputs.forEach(input => {
+                // Добавляем атрибуты для iOS
+                input.setAttribute('inputmode', input.type === 'tel' ? 'numeric' : 'text');
+                input.setAttribute('enterkeyhint', 'done');
+
+                // При фокусе на поле
+                input.addEventListener('focus', function() {
+                    setTimeout(() => {
+                        const rect = this.getBoundingClientRect();
+                        const isVisible = (
+                            rect.top >= 0 &&
+                            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight)
+                        );
+                        
+                        if (!isVisible) {
+                            this.scrollIntoView({ 
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }, 300); // Задержка для iOS клавиатуры
+                });
+
+                // При вводе текста
+                input.addEventListener('input', function(e) {
+                    if (this.type === 'tel') {
+                        let value = this.value.replace(/\D/g, '');
+                        if (value.length > 0) {
+                            value = value.match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+                            this.value = (!value[1] ? '' : '+7 ') + 
+                                       (!value[2] ? '' : '(' + value[2]) + 
+                                       (!value[3] ? '' : ') ' + value[3]) + 
+                                       (!value[4] ? '' : '-' + value[4]) + 
+                                       (!value[5] ? '' : '-' + value[5]);
+                        }
+                        
+                        // Если номер полностью введен, скрываем клавиатуру
+                        if (this.value.length === 18) { // +7 (999) 999-99-99
+                            hideKeyboardV1(this);
+                        }
+                    }
+                });
+
+                // При нажатии Enter или Done
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === 'Done') {
+                        e.preventDefault();
+                        hideKeyboardV1(this);
+                    }
+                });
+
+                // При потере фокуса
+                input.addEventListener('blur', function() {
+                    // Если поле не в зоне видимости, прокручиваем к нему
+                    const rect = this.getBoundingClientRect();
+                    const isVisible = (
+                        rect.top >= 0 &&
+                        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight)
+                    );
+                    
+                    if (!isVisible) {
+                        setTimeout(() => {
+                            this.scrollIntoView({ 
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }, 100);
+                    }
+                });
+
+                if (input.form) {
+                    input.form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        hideKeyboardV1(input);
+                    });
+                }
+            });
+
+            // Обработчики для кнопок
+            const buttons = document.querySelectorAll('.verify-button, .promo-button');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.closest('.verification-input-wrapper, .promo-form')
+                        .querySelector('input');
+                    if (input) {
+                        hideKeyboardV3(input);
+                    }
+                });
+
+                // Предотвращаем двойной тап
+                button.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                });
+            });
+
+            // Добавляем обработчик для всего документа
+            document.addEventListener('scroll', function() {
+                const activeElement = document.activeElement;
+                if (activeElement && (activeElement.classList.contains('verification-input') || 
+                    activeElement.classList.contains('promo-input'))) {
+                    hideKeyboardV2(activeElement);
+                }
+            }, { passive: true });
+        });
+    </script>
+    <script>
+        // Дожидаемся полной загрузки DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация колеса
+            const wheelCanvas = document.getElementById('fortune-wheel');
+            if (wheelCanvas) {
+                wheelCanvas.width = 300;
+                wheelCanvas.height = 300;
+            }
+        });
+    </script>
+    <script src="wheel.js"></script>
+</body>
+</html>

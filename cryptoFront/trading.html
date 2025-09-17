@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+        document.documentElement.style.setProperty('--tg-theme-bg-color', tg.backgroundColor);
+        document.documentElement.style.setProperty('--tg-theme-text-color', tg.textColor);
+        document.documentElement.style.setProperty('--tg-theme-hint-color', tg.hint_color || '#999999');
+        document.documentElement.style.setProperty('--tg-theme-secondary-bg-color', tg.secondary_bg_color || '#f1f1f1');
+    </script>
+    <script src="trading.js" type="module"></script>
+    <title>Trading</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Торговые пары</h1>
+        </header>
+
+        <div class="trading-list">
+            <!-- Trading pairs will be loaded dynamically -->
+
+            <a href="trade-pair.html?symbol=BTCUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/bitcoin-btc-logo.png" alt="BTC">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">BTC/USDT</div>
+                        <div class="pair-subtitle">Bitcoin</div>
+                    </div>
+                </div>
+                <div style="display:flex;">
+                    <div style="margin-right: 10px; align-items: center; display: flex;">
+                        <div></div>
+                    </div>
+                    <div class="trading-price">
+                        <div class="price-value">9750.00</div>
+                        <div class="price-change">0.00%</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=ETHUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/ethereum-eth-logo.png" alt="ETH">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">ETH/USDT</div>
+                        <div class="pair-subtitle">Ethereum</div>
+                    </div>
+                </div>
+                <div style="display:flex;">
+                    <div style="margin-right: 10px; align-items: center; display: flex;">
+                        <div></div>
+                    </div>
+                    <div class="trading-price">
+                        <div class="price-value">3750.00</div>
+                        <div class="price-change">0.00%</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=BNBUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/bnb-bnb-logo.png" alt="BNB">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">BNB/USDT</div>
+                        <div class="pair-subtitle">BNB</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">705.58</div>
+                    <div class="price-change positive">1.33%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=SOLUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/solana-sol-logo.png" alt="SOL">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">SOL/USDT</div>
+                        <div class="pair-subtitle">Solana</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">196.82</div>
+                    <div class="price-change positive">4.83%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=TONUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/toncoin-ton-logo.png" alt="TON">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">TON/USDT</div>
+                        <div class="pair-subtitle">Toncoin</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">5.433</div>
+                    <div class="price-change positive">1.27%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=DOGEUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/dogecoin-doge-logo.png" alt="DOGE">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">DOGE/USDT</div>
+                        <div class="pair-subtitle">Dogecoin</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">0.37368</div>
+                    <div class="price-change positive">6.06%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=ADAUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/cardano-ada-logo.png" alt="ADA">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">ADA/USDT</div>
+                        <div class="pair-subtitle">Cardano</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">1.0762</div>
+                    <div class="price-change positive">9.25%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=TRXUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/tron-trx-logo.png" alt="TRX">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">TRX/USDT</div>
+                        <div class="pair-subtitle">Tron</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">0.233</div>
+                    <div class="price-change positive">3.74%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=DOTUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/polkadot-new-dot-logo.png" alt="DOT">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">DOT/USDT</div>
+                        <div class="pair-subtitle">Polkadot</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">7.068</div>
+                    <div class="price-change positive">7.99%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=LINKUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/chainlink-link-logo.png" alt="LINK">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">LINK/USDT</div>
+                        <div class="pair-subtitle">Chainlink</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">21.74</div>
+                    <div class="price-change positive">7.25%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=LTCUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/litecoin-ltc-logo.png" alt="LTC">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">LTC/USDT</div>
+                        <div class="pair-subtitle">Litecoin</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">104.75</div>
+                    <div class="price-change positive">4.47%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=UNIUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/uniswap-uni-logo.png" alt="UNI">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">UNI/USDT</div>
+                        <div class="pair-subtitle">Uniswap</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">14.427</div>
+                    <div class="price-change positive">9.48%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=ETCUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/ethereum-classic-etc-logo.png" alt="ETC">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">ETC/USDT</div>
+                        <div class="pair-subtitle">Ethereum Classic</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">26.27</div>
+                    <div class="price-change positive">4.87%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=APTUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/aptos-apt-logo.png" alt="APT">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">APT/USDT</div>
+                        <div class="pair-subtitle">Aptos</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">9.29</div>
+                    <div class="price-change positive">7.15%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=FILUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/filecoin-fil-logo.png" alt="FIL">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">FIL/USDT</div>
+                        <div class="pair-subtitle">Filecoin</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">5.532</div>
+                    <div class="price-change positive">7.21%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=ATOMUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/cosmos-atom-logo.png" alt="ATOM">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">ATOM/USDT</div>
+                        <div class="pair-subtitle">Cosmos</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">6.557</div>
+                    <div class="price-change positive">6.25%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=SUIUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/sui-sui-logo.png" alt="SUI">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">SUI/USDT</div>
+                        <div class="pair-subtitle">Sui</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">4.755</div>
+                    <div class="price-change positive">3.81%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=OPUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/optimism-op-logo.png" alt="OP">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">OP/USDT</div>
+                        <div class="pair-subtitle">Optimism</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">1.848</div>
+                    <div class="price-change positive">5.48%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=GRTUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/the-graph-grt-logo.png" alt="GRT">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">GRT/USDT</div>
+                        <div class="pair-subtitle">The Graph</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">0.2131</div>
+                    <div class="price-change positive">7.14%</div>
+                </div>
+            </a>
+
+            <a href="trade-pair.html?symbol=AAVEUSDT" class="trading-item">
+                <div class="trading-pair">
+                    <div class="trading-icon">
+                        <img src="images/aave-aave-logo.png" alt="AAVE">
+                    </div>
+                    <div class="trading-info">
+                        <div class="pair-name">AAVE/USDT</div>
+                        <div class="pair-subtitle">Aave</div>
+                    </div>
+                </div>
+                <div class="trading-price">
+                    <div class="price-value">314.73</div>
+                    <div class="price-change positive">8.46%</div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <div class="bottom-menu">
+        <a href="index.html" class="menu-item">
+            <div class="menu-icon assets-icon"></div>
+            <div class="menu-text">Активы</div>
+        </a>
+        <a href="trading.html" class="menu-item active">
+            <div class="menu-icon trading-icon"></div>
+            <div class="menu-text">Торговля</div>
+        </a>
+        <a href="profile.html" class="menu-item">
+            <div class="menu-icon profile-icon"></div>
+            <div class="menu-text">Профиль</div>
+        </a>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
